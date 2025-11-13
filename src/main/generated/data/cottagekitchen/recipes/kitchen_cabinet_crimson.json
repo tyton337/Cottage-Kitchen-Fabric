@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "O": {
+      "item": "minecraft:nether_brick"
+    },
+    "S": {
+      "item": "minecraft:crimson_slab"
+    }
+  },
+  "pattern": [
+    " S ",
+    "GOG",
+    " S "
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_cabinet_crimson"
+  },
+  "show_notification": true
+}

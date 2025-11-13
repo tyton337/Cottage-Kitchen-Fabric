@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:stripped_bamboo_block"
+    }
+  },
+  "pattern": [
+    "L L",
+    " L "
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:panel_bamboo_middle"
+  },
+  "show_notification": true
+}

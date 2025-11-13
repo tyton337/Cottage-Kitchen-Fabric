@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:gold_ingot"
+    },
+    "2": {
+      "item": "minecraft:emerald"
+    },
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    }
+  },
+  "pattern": [
+    "1Q",
+    "Q2"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:tile_gold_emerald"
+  },
+  "show_notification": true
+}

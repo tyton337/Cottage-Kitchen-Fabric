@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:cauldron"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "O": {
+      "item": "minecraft:polished_blackstone"
+    },
+    "S": {
+      "item": "minecraft:dark_oak_slab"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GOG",
+    " C "
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_sink_dark_oak"
+  },
+  "show_notification": true
+}

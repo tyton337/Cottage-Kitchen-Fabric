@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "minecraft:mossy_cobblestone"
+    },
+    "F": {
+      "item": "minecraft:cornflower"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CFC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "item": "cottagekitchen:overgrown_cobblestone_blue_flower"
+  },
+  "show_notification": true
+}

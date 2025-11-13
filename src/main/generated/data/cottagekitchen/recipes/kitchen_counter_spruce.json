@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "O": {
+      "item": "minecraft:yellow_terracotta"
+    },
+    "S": {
+      "item": "minecraft:spruce_slab"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GOG"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_counter_spruce"
+  },
+  "show_notification": true
+}

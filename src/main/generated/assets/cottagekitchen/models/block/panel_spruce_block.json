@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "cottagekitchen:block/panel_spruce_block"
+  }
+}

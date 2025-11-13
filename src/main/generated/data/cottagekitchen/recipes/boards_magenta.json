@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "minecraft:magenta_dye"
+    },
+    "L": [
+      {
+        "item": "minecraft:acacia_log"
+      },
+      {
+        "item": "minecraft:bamboo_block"
+      },
+      {
+        "item": "minecraft:birch_log"
+      },
+      {
+        "item": "minecraft:cherry_log"
+      },
+      {
+        "item": "minecraft:crimson_stem"
+      },
+      {
+        "item": "minecraft:dark_oak_log"
+      },
+      {
+        "item": "minecraft:jungle_log"
+      },
+      {
+        "item": "minecraft:mangrove_log"
+      },
+      {
+        "item": "minecraft:oak_log"
+      },
+      {
+        "item": "minecraft:spruce_log"
+      },
+      {
+        "item": "minecraft:warped_stem"
+      }
+    ]
+  },
+  "pattern": [
+    "LL",
+    "D "
+  ],
+  "result": {
+    "count": 6,
+    "item": "cottagekitchen:boards_magenta"
+  },
+  "show_notification": true
+}

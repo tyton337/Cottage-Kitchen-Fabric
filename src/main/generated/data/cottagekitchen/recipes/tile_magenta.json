@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:magenta_dye"
+    },
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    }
+  },
+  "pattern": [
+    "1Q",
+    "Q1"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:tile_magenta"
+  },
+  "show_notification": true
+}

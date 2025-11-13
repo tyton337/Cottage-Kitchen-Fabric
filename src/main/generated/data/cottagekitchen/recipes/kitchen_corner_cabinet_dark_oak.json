@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:iron_nugget"
+    },
+    "O": {
+      "item": "minecraft:polished_blackstone"
+    },
+    "S": {
+      "item": "minecraft:dark_oak_slab"
+    }
+  },
+  "pattern": [
+    "S S",
+    "GOG",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_corner_cabinet_dark_oak"
+  },
+  "show_notification": true
+}

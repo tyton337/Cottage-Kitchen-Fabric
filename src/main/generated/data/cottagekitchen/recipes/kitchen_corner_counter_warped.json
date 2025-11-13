@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:red_nether_bricks"
+    },
+    "S": {
+      "item": "minecraft:warped_slab"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " O "
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_corner_counter_warped"
+  },
+  "show_notification": true
+}

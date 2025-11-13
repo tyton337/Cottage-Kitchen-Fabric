@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "L": {
+      "item": "minecraft:dark_oak_log"
+    }
+  },
+  "pattern": [
+    "LL"
+  ],
+  "result": {
+    "count": 6,
+    "item": "cottagekitchen:boards_dark_oak"
+  },
+  "show_notification": true
+}

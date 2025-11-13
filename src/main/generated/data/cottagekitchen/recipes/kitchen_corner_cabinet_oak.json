@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "O": {
+      "item": "minecraft:light_blue_terracotta"
+    },
+    "S": {
+      "item": "minecraft:oak_slab"
+    }
+  },
+  "pattern": [
+    "S S",
+    "GOG",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_corner_cabinet_oak"
+  },
+  "show_notification": true
+}

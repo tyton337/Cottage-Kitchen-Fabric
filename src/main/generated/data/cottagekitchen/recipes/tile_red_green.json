@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "minecraft:red_dye"
+    },
+    "2": {
+      "item": "minecraft:green_dye"
+    },
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    }
+  },
+  "pattern": [
+    "1Q",
+    "Q2"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:tile_red_green"
+  },
+  "show_notification": true
+}

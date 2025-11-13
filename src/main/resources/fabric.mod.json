@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "cottagekitchen",
+	"version": "${version}",
+	"name": "Cottage Kitchen",
+	"description": "Cottage Kitchen Decorations",
+	"authors": [
+		"Tyton337",
+		"KJShroomish"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/cottagekitchen/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.faefeather.cottagekitchen.CottageKitchen"
+		],
+		"client": [
+			"com.faefeather.cottagekitchen.CottageKitchenClient"
+		],
+		"fabric-datagen": [
+			"com.faefeather.cottagekitchen.CottageKitchenDataGenerator"
+		]
+	},
+	"mixins": [
+		"cottagekitchen.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}

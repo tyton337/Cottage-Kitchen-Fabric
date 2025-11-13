@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:stripped_birch_log"
+    }
+  },
+  "pattern": [
+    "L L",
+    "   ",
+    "L L"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:panel_birch_block"
+  },
+  "show_notification": true
+}

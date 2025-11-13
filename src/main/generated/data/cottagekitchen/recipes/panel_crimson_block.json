@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:stripped_crimson_stem"
+    }
+  },
+  "pattern": [
+    "L L",
+    "   ",
+    "L L"
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:panel_crimson_block"
+  },
+  "show_notification": true
+}

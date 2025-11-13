@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "cottagekitchen:block/overgrown_cobblestone_pink_flower"
+  }
+}

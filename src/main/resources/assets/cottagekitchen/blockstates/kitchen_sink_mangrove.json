@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "cottagekitchen:block/kitchen_sink_mangrove" },
+		"facing=east": { "model": "cottagekitchen:block/kitchen_sink_mangrove", "y": 90 },
+		"facing=south": { "model": "cottagekitchen:block/kitchen_sink_mangrove", "y": 180 },
+		"facing=west": { "model": "cottagekitchen:block/kitchen_sink_mangrove", "y": 270 }
+	}
+}

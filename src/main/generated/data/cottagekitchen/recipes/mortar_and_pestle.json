@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    }
+  },
+  "pattern": [
+    " G ",
+    "S S",
+    " S "
+  ],
+  "result": {
+    "item": "cottagekitchen:mortar_and_pestle"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "cottagekitchen:block/kitchen_stove" },
+		"facing=east": { "model": "cottagekitchen:block/kitchen_stove", "y": 90 },
+		"facing=south": { "model": "cottagekitchen:block/kitchen_stove", "y": 180 },
+		"facing=west": { "model": "cottagekitchen:block/kitchen_stove", "y": 270 }
+	}
+}

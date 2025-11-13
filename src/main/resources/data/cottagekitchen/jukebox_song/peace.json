@@ -1,0 +1,9 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "item.cottagekitchen.peace_music_disc.desc"
+  },
+  "length_in_seconds": 73.0,
+  "sound_event": "cottagekitchen:peace"
+
+}

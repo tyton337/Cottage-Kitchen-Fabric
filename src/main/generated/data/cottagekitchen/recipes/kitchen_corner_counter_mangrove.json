@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:brown_terracotta"
+    },
+    "S": {
+      "item": "minecraft:mangrove_slab"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " O "
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_corner_counter_mangrove"
+  },
+  "show_notification": true
+}

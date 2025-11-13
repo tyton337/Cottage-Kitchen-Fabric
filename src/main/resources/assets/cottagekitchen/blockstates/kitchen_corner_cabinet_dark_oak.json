@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": { "model": "cottagekitchen:block/kitchen_corner_cabinet_dark_oak" },
+		"facing=east": { "model": "cottagekitchen:block/kitchen_corner_cabinet_dark_oak", "y": 90 },
+		"facing=south": { "model": "cottagekitchen:block/kitchen_corner_cabinet_dark_oak", "y": 180 },
+		"facing=west": { "model": "cottagekitchen:block/kitchen_corner_cabinet_dark_oak", "y": 270 }
+	}
+}

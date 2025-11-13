@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "minecraft:magenta_terracotta"
+    },
+    "S": {
+      "item": "minecraft:cherry_slab"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " O "
+  ],
+  "result": {
+    "count": 4,
+    "item": "cottagekitchen:kitchen_corner_counter_cherry"
+  },
+  "show_notification": true
+}

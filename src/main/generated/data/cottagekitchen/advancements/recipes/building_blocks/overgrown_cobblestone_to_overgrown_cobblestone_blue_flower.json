@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_overgrown_cobblestone": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cottagekitchen:overgrown_cobblestone"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:overgrown_cobblestone_to_overgrown_cobblestone_blue_flower"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_overgrown_cobblestone",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:overgrown_cobblestone_to_overgrown_cobblestone_blue_flower"
+    ]
+  },
+  "sends_telemetry_event": false
+}
