@@ -312,6 +312,14 @@ public class ModItemGroups {
             entries.add(ModBlocks.DRYING_HERBS);
             entries.add(ModBlocks.MORTAR_AND_PESTLE);
             entries.add(ModBlocks.FRIDGE);
+
+            entries.add(ModItems.COTTAGE_KITCHEN_MUSIC_DISC);
+            entries.add(ModItems.PEACE_MUSIC_DISC);
+            entries.add(ModItems.SAUDADE_MUSIC_DISC);
+            entries.add(ModItems.SUNDAY_MUSIC_DISC);
+            entries.add(ModItems.THE_JOURNEY_BEGINS_MUSIC_DISC);
+            entries.add(ModItems.THE_JOURNEY_HOME_MUSIC_DISC);
+            entries.add(ModItems.VELLICHOR_MUSIC_DISC);
           }).build());
 
 

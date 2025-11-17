@@ -1,10 +1,12 @@
 package com.faefeather.cottagekitchen.datagen;
 
 import com.faefeather.cottagekitchen.block.ModBlocks;
+import com.faefeather.cottagekitchen.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.client.BlockStateModelGenerator;
 import net.minecraft.data.client.ItemModelGenerator;
+import net.minecraft.data.client.Models;
 
 public class ModModelProvider extends FabricModelProvider {
   public ModModelProvider(FabricDataOutput output) {
@@ -169,6 +171,12 @@ public class ModModelProvider extends FabricModelProvider {
 
   @Override
   public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-
+    itemModelGenerator.register(ModItems.COTTAGE_KITCHEN_MUSIC_DISC, Models.GENERATED);
+    itemModelGenerator.register(ModItems.PEACE_MUSIC_DISC, Models.GENERATED);
+    itemModelGenerator.register(ModItems.SAUDADE_MUSIC_DISC, Models.GENERATED);
+    itemModelGenerator.register(ModItems.SUNDAY_MUSIC_DISC, Models.GENERATED);
+    itemModelGenerator.register(ModItems.THE_JOURNEY_BEGINS_MUSIC_DISC, Models.GENERATED);
+    itemModelGenerator.register(ModItems.THE_JOURNEY_HOME_MUSIC_DISC, Models.GENERATED);
+    itemModelGenerator.register(ModItems.VELLICHOR_MUSIC_DISC, Models.GENERATED);
   }
 }
