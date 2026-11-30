@@ -1,0 +1,131 @@
+{
+  "credit": "Water stream for the kitchen sink (vanilla water textures, tinted by biome)",
+  "ambientocclusion": false,
+  "textures": {
+    "stream": "minecraft:block/water_flow",
+    "splash": "minecraft:block/water_still",
+    "particle": "minecraft:block/water_still"
+  },
+  "elements": [
+    {
+      "name": "Stream",
+      "from": [
+        7.6,
+        13.5,
+        7.959999999999999
+      ],
+      "to": [
+        8.4,
+        21.4,
+        8.76
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            2.8,
+            7.9
+          ],
+          "texture": "#stream",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            5.8,
+            7.9
+          ],
+          "texture": "#stream",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            8.8,
+            7.9
+          ],
+          "texture": "#stream",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            11,
+            0,
+            11.8,
+            7.9
+          ],
+          "texture": "#stream",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "Splash",
+      "from": [
+        6.8,
+        13.5,
+        7.159999999999999
+      ],
+      "to": [
+        9.2,
+        13.9,
+        9.559999999999999
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            4,
+            6.4,
+            6.4
+          ],
+          "texture": "#splash",
+          "tintindex": 0
+        },
+        "north": {
+          "uv": [
+            4,
+            0,
+            6.4,
+            0.4
+          ],
+          "texture": "#splash",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            6.4,
+            0.4
+          ],
+          "texture": "#splash",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            4,
+            0,
+            6.4,
+            0.4
+          ],
+          "texture": "#splash",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            6.4,
+            0.4
+          ],
+          "texture": "#splash",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

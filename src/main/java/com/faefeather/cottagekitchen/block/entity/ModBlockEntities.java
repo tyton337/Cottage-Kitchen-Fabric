@@ -14,7 +14,17 @@ public class ModBlockEntities {
           FabricBlockEntityTypeBuilder.create(StoveBlockEntity::new, ModBlocks.KITCHEN_STOVE).build());
   public static final BlockEntityType<CabinetBlockEntity> CABINET_BLOCK_ENTITY =
       Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(CottageKitchen.MOD_ID, "cabinet_be"),
-          FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, ModBlocks.KITCHEN_CABINET_ACACIA).build());
+          FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new,
+              ModBlocks.KITCHEN_CABINET_ACACIA,
+              ModBlocks.KITCHEN_CABINET_BIRCH,
+              ModBlocks.KITCHEN_CABINET_CHERRY,
+              ModBlocks.KITCHEN_CABINET_CRIMSON,
+              ModBlocks.KITCHEN_CABINET_DARK_OAK,
+              ModBlocks.KITCHEN_CABINET_JUNGLE,
+              ModBlocks.KITCHEN_CABINET_MANGROVE,
+              ModBlocks.KITCHEN_CABINET_OAK,
+              ModBlocks.KITCHEN_CABINET_SPRUCE,
+              ModBlocks.KITCHEN_CABINET_WARPED).build());
   public static final BlockEntityType<CounterBlockEntity> COUNTER_BLOCK_ENTITY =
       Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(CottageKitchen.MOD_ID, "counter_be"),
           FabricBlockEntityTypeBuilder.create(CounterBlockEntity::new, ModBlocks.KITCHEN_COUNTER_ACACIA).build());

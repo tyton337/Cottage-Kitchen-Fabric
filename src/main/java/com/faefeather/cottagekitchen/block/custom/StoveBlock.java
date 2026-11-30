@@ -1,32 +1,51 @@
 package com.faefeather.cottagekitchen.block.custom;
 
+import com.faefeather.cottagekitchen.block.entity.ModBlockEntities;
 import com.faefeather.cottagekitchen.block.entity.StoveBlockEntity;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.entity.BlockEntityTicker;
+import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.screen.NamedScreenHandlerFactory;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
+import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.DirectionProperty;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.*;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
   public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
+  public static final BooleanProperty LIT = Properties.LIT;
 
   public StoveBlock(Settings settings) {
     super(settings);
-    setDefaultState(this.stateManager.getDefaultState().with(FACING, Direction.NORTH));
+    setDefaultState(this.stateManager.getDefaultState()
+        .with(FACING, Direction.NORTH)
+        .with(LIT, false));
   }
 
   @Override
   public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
     return new StoveBlockEntity(pos, state);
+  }
+
+  @Override
+  @Nullable
+  public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
+    if (world.isClient) return null;
+    return checkType(type, ModBlockEntities.STOVE_BLOCK_ENTITY, StoveBlockEntity::tick);
   }
 
   @Override
@@ -38,8 +57,11 @@ public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
   public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
     if (state.getBlock() != newState.getBlock()) {
       BlockEntity blockEntity = world.getBlockEntity(pos);
-      if (blockEntity instanceof  StoveBlockEntity) {
-        ItemScatterer.spawn(world, pos, (StoveBlockEntity)blockEntity);
+      if (blockEntity instanceof StoveBlockEntity stove) {
+        ItemScatterer.spawn(world, pos, stove);
+        if (world instanceof ServerWorld serverWorld) {
+          stove.dropExperience(serverWorld, Vec3d.ofCenter(pos));
+        }
         world.updateComparators(pos, this);
       }
       super.onStateReplaced(state, world, pos, newState, moved);
@@ -48,7 +70,7 @@ public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
 
   @Override
   public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-    if(!world.isClient) {
+    if (!world.isClient) {
       NamedScreenHandlerFactory screenHandlerFactory = ((StoveBlockEntity) world.getBlockEntity(pos));
       if (screenHandlerFactory != null) {
         player.openHandledScreen(screenHandlerFactory);
@@ -56,6 +78,18 @@ public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
     }
     return ActionResult.SUCCESS;
   }
+
+  @Override
+  public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
+    if (!state.get(LIT)) return;
+    double x = pos.getX() + 0.5;
+    double y = pos.getY();
+    double z = pos.getZ() + 0.5;
+    if (random.nextDouble() < 0.1) {
+      world.playSound(x, y, z, SoundEvents.BLOCK_FURNACE_FIRE_CRACKLE, SoundCategory.BLOCKS, 1.0f, 1.0f, false);
+    }
+  }
+
   @Override
   @Nullable
   public BlockState getPlacementState(ItemPlacementContext ctx) {
@@ -74,13 +108,6 @@ public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
 
   @Override
   protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-    builder.add(FACING);
+    builder.add(FACING, LIT);
   }
-//
-//  @Nullable
-//  @Override
-//  public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
-//    return checkType(type, ModBlockEntities.STOVE_BLOCK_ENTITY,
-//        (world1, pos, state1, blockEntity) -> blockEntity.tick(world1, pos, state1));
-//  }
 }

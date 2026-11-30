@@ -628,7 +628,8 @@ public class ModBlocks {
 
   //Misc
   public static final Block KITCHEN_STOVE = registerBlock("kitchen_stove",
-      new StoveBlock(FabricBlockSettings.create().nonOpaque().sounds(BlockSoundGroup.METAL)));
+      new StoveBlock(FabricBlockSettings.copyOf(Blocks.FURNACE)
+          .luminance(state -> state.get(StoveBlock.LIT) ? 13 : 0).nonOpaque()));
   public static final Block DRYING_HERBS = registerBlock("drying_herbs",
       new DryingHerbsBlock(FabricBlockSettings.create().nonOpaque().sounds(BlockSoundGroup.CROP)));
   public static final Block MORTAR_AND_PESTLE = registerBlock("mortar_and_pestle",

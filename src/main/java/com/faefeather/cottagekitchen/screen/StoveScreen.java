@@ -11,6 +11,7 @@ import net.minecraft.util.Identifier;
 
 public class StoveScreen extends HandledScreen<StoveScreenHandler> {
   private static final Identifier TEXTURE = new Identifier(CottageKitchen.MOD_ID, "textures/gui/stove_gui.png");
+
   public StoveScreen(StoveScreenHandler handler, PlayerInventory inventory, Text title) {
     super(handler, inventory, title);
   }
@@ -31,12 +32,20 @@ public class StoveScreen extends HandledScreen<StoveScreenHandler> {
     int y = (height - backgroundHeight) / 2;
     context.drawTexture(TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight);
 
+    renderFlame(context, x, y);
     renderProgressArrow(context, x, y);
   }
 
+  private void renderFlame(DrawContext context, int x, int y) {
+    if (handler.isBurning()) {
+      int k = handler.getScaledFuelProgress();
+      context.drawTexture(TEXTURE, x + 45, y + 47 + 13 - k, 176, 15 + 13 - k, 13, k);
+    }
+  }
+
   private void renderProgressArrow(DrawContext context, int x, int y) {
-    if(handler.isCrafting()) {
-      context.drawTexture(TEXTURE, x + 80, y + 41, 176, 0, handler.getScaledProgress(), 8);
+    if (handler.isCrafting()) {
+      context.drawTexture(TEXTURE, x + 80, y + 35, 176, 0, handler.getScaledProgress(), 15);
     }
   }
 

@@ -1,8 +1,12 @@
 {
 	"variants": {
-		"facing=north": { "model": "cottagekitchen:block/kitchen_stove" },
-		"facing=east": { "model": "cottagekitchen:block/kitchen_stove", "y": 90 },
-		"facing=south": { "model": "cottagekitchen:block/kitchen_stove", "y": 180 },
-		"facing=west": { "model": "cottagekitchen:block/kitchen_stove", "y": 270 }
+		"facing=north,lit=false": { "model": "cottagekitchen:block/kitchen_stove" },
+		"facing=east,lit=false": { "model": "cottagekitchen:block/kitchen_stove", "y": 90 },
+		"facing=south,lit=false": { "model": "cottagekitchen:block/kitchen_stove", "y": 180 },
+		"facing=west,lit=false": { "model": "cottagekitchen:block/kitchen_stove", "y": 270 },
+		"facing=north,lit=true": { "model": "cottagekitchen:block/kitchen_stove" },
+		"facing=east,lit=true": { "model": "cottagekitchen:block/kitchen_stove", "y": 90 },
+		"facing=south,lit=true": { "model": "cottagekitchen:block/kitchen_stove", "y": 180 },
+		"facing=west,lit=true": { "model": "cottagekitchen:block/kitchen_stove", "y": 270 }
 	}
 }

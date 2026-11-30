@@ -1,8 +1,78 @@
 {
-	"variants": {
-		"facing=north": { "model": "cottagekitchen:block/kitchen_sink_acacia" },
-		"facing=east": { "model": "cottagekitchen:block/kitchen_sink_acacia", "y": 90 },
-		"facing=south": { "model": "cottagekitchen:block/kitchen_sink_acacia", "y": 180 },
-		"facing=west": { "model": "cottagekitchen:block/kitchen_sink_acacia", "y": 270 }
-	}
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_acacia"
+			}
+		},
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_acacia",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_acacia",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_acacia",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"water_stage": "1"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_water_stream"
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"water_stage": "1"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_water_stream",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"water_stage": "1"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_water_stream",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"water_stage": "1"
+			},
+			"apply": {
+				"model": "cottagekitchen:block/kitchen_sink_water_stream",
+				"y": 270
+			}
+		}
+	]
 }

@@ -10,14 +10,8 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.screen.ArrayPropertyDelegate;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
-import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.screen.slot.Slot;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import net.minecraft.server.network.ServerPlayerEntity;
 
 public class StoveScreenHandler extends ScreenHandler {
   private final Inventory inventory;
@@ -26,66 +20,97 @@ public class StoveScreenHandler extends ScreenHandler {
 
   public StoveScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
     this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()),
-        new ArrayPropertyDelegate(9));
+        new ArrayPropertyDelegate(10));
   }
 
   public StoveScreenHandler(int syncId, PlayerInventory playerInventory,
-                            BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
+                            BlockEntity blockEntity, PropertyDelegate delegate) {
     super(ModScreenHandlers.STOVE_SCREEN_HANDLER, syncId);
     checkSize((Inventory) blockEntity, 9);
-    this.inventory = ((Inventory) blockEntity);
+    this.inventory = (Inventory) blockEntity;
     inventory.onOpen(playerInventory.player);
-    this.propertyDelegate = arrayPropertyDelegate;
-    this.blockEntity = ((StoveBlockEntity) blockEntity);
+    this.propertyDelegate = delegate;
+    this.blockEntity = (StoveBlockEntity) blockEntity;
 
-    this.addSlot(new Slot(inventory, 0, 34, 6));
-    this.addSlot(new Slot(inventory, 1, 54, 6));
-    this.addSlot(new Slot(inventory, 2, 34, 26));
-    this.addSlot(new Slot(inventory, 3, 54, 26));
-    this.addSlot(new Slot(inventory, 4, 44, 63));
-    this.addSlot(new Slot(inventory, 5, 108, 25));
-    this.addSlot(new Slot(inventory, 6, 108, 25));
-    this.addSlot(new Slot(inventory, 7, 128, 45));
-    this.addSlot(new Slot(inventory, 8, 128, 45));
+    this.addSlot(new InputSlot(inventory, 0, 34, 6));
+    this.addSlot(new InputSlot(inventory, 1, 54, 6));
+    this.addSlot(new InputSlot(inventory, 2, 34, 26));
+    this.addSlot(new InputSlot(inventory, 3, 54, 26));
+    this.addSlot(new InputSlot(inventory, 4, 44, 63));
+    this.addSlot(new OutputSlot(this.blockEntity, 5, 108, 25));
+    this.addSlot(new OutputSlot(this.blockEntity, 6, 128, 25));
+    this.addSlot(new OutputSlot(this.blockEntity, 7, 108, 45));
+    this.addSlot(new OutputSlot(this.blockEntity, 8, 128, 45));
 
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);
-    addProperties(arrayPropertyDelegate);
+    addProperties(delegate);
+  }
+
+  private static class InputSlot extends Slot {
+    private final Inventory inv;
+
+    InputSlot(Inventory inv, int index, int x, int y) {
+      super(inv, index, x, y);
+      this.inv = inv;
+    }
+
+    @Override
+    public boolean canInsert(ItemStack stack) {
+      return inv.isValid(getIndex(), stack);
+    }
+  }
+
+  private static class OutputSlot extends Slot {
+    private final StoveBlockEntity stove;
+
+    OutputSlot(StoveBlockEntity stove, int index, int x, int y) {
+      super(stove, index, x, y);
+      this.stove = stove;
+    }
+
+    @Override
+    public boolean canInsert(ItemStack stack) {
+      return false;
+    }
+
+    @Override
+    public void onTakeItem(PlayerEntity player, ItemStack stack) {
+      if (player instanceof ServerPlayerEntity serverPlayer) {
+        stove.dropExperienceForRecipesUsed(serverPlayer);
+      }
+      super.onTakeItem(player, stack);
+    }
   }
 
   public boolean isCrafting() {
-    return propertyDelegate.get(0) > 0;
+    for (int i = 0; i < 4; i++) {
+      if (propertyDelegate.get(i) > 0) return true;
+    }
+    return false;
   }
 
   public int getScaledProgress() {
-    int progress0 = this.propertyDelegate.get(0);
-    int progress1 = this.propertyDelegate.get(1);
-    int progress2 = this.propertyDelegate.get(2);
-    int progress3 = this.propertyDelegate.get(3);
-    int fuel = this.propertyDelegate.get(4);
-    int maxProgress5 = this.propertyDelegate.get(5);
-    int maxProgress6 = this.propertyDelegate.get(6);
-    int maxProgress7 = this.propertyDelegate.get(7);
-    int maxProgress8 = this.propertyDelegate.get(8);
-    int progressArrowSize = 22;
-
-    List<Integer> progress = new ArrayList<>();
-    progress.add(progress0);
-    progress.add(progress1);
-    progress.add(progress2);
-    progress.add(progress3);
-    int index = progress.indexOf(Collections.min(progress));
-    switch (index) {
-      case 0:
-        return maxProgress5 != 0 && progress0 != 0 ? progress0 * progressArrowSize / maxProgress5 : 0;
-      case 1:
-        return maxProgress6 != 0 && progress1 != 0 ? progress1 * progressArrowSize / maxProgress6 : 0;
-      case 2:
-        return maxProgress7 != 0 && progress2 != 0 ? progress2 * progressArrowSize / maxProgress7 : 0;
-      case 3:
-        return maxProgress8 != 0 && progress3 != 0 ? progress3 * progressArrowSize / maxProgress8 : 0;
+    int arrowSize = 22;
+    int best = 0;
+    for (int i = 0; i < 4; i++) {
+      int progress = propertyDelegate.get(i);
+      int max = propertyDelegate.get(4 + i);
+      if (progress > 0 && max > 0) {
+        best = Math.max(best, progress * arrowSize / max);
+      }
     }
-    return 0;
+    return best;
+  }
+
+  public boolean isBurning() {
+    return propertyDelegate.get(8) > 0;
+  }
+
+  public int getScaledFuelProgress() {
+    int fuelTime = propertyDelegate.get(9);
+    if (fuelTime == 0) fuelTime = 200;
+    return propertyDelegate.get(8) * 13 / fuelTime;
   }
 
   @Override
@@ -99,7 +124,7 @@ public class StoveScreenHandler extends ScreenHandler {
         if (!this.insertItem(originalStack, this.inventory.size(), this.slots.size(), true)) {
           return ItemStack.EMPTY;
         }
-      } else if (!this.insertItem(originalStack, 0, this.inventory.size(), false)) {
+      } else if (!this.insertItem(originalStack, 0, 5, false)) { // player -> inputs + fuel only
         return ItemStack.EMPTY;
       }
 
@@ -108,8 +133,12 @@ public class StoveScreenHandler extends ScreenHandler {
       } else {
         slot.markDirty();
       }
-    }
 
+      if (originalStack.getCount() == newStack.getCount()) {
+        return ItemStack.EMPTY;
+      }
+      slot.onTakeItem(player, originalStack);
+    }
     return newStack;
   }
 
@@ -119,16 +148,13 @@ public class StoveScreenHandler extends ScreenHandler {
   }
 
   private void addPlayerInventory(PlayerInventory playerInventory) {
-    for (int i = 0; i < 3; ++i) {
-      for (int l = 0; l < 9; ++l) {
+    for (int i = 0; i < 3; ++i)
+      for (int l = 0; l < 9; ++l)
         this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
-      }
-    }
   }
 
   private void addPlayerHotbar(PlayerInventory playerInventory) {
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i < 9; ++i)
       this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
-    }
   }
 }

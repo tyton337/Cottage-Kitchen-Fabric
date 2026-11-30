@@ -1,4 +1,3 @@
-
 package com.faefeather.cottagekitchen.screen;
 
 import com.faefeather.cottagekitchen.block.entity.CabinetBlockEntity;
@@ -8,51 +7,31 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
-import net.minecraft.screen.ArrayPropertyDelegate;
-import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 
 public class CabinetScreenHandler extends ScreenHandler {
   private final Inventory inventory;
-  private final PropertyDelegate propertyDelegate;
   public final CabinetBlockEntity blockEntity;
 
   public CabinetScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
-    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()),
-        new ArrayPropertyDelegate(15));
+    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()));
   }
 
-  public CabinetScreenHandler(int syncId, PlayerInventory playerInventory,
-                              BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
+  public CabinetScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity) {
     super(ModScreenHandlers.CABINET_SCREEN_HANDLER, syncId);
-    checkSize((Inventory) blockEntity, 15);
-    this.inventory = ((Inventory) blockEntity);
+    checkSize((Inventory) blockEntity, CabinetBlockEntity.SIZE);
+    this.inventory = (Inventory) blockEntity;
+    this.blockEntity = (CabinetBlockEntity) blockEntity;
     inventory.onOpen(playerInventory.player);
-    this.propertyDelegate = arrayPropertyDelegate;
-    this.blockEntity = ((CabinetBlockEntity) blockEntity);
 
-    this.addSlot(new Slot(inventory, 0, 44, 66));
-    this.addSlot(new Slot(inventory, 1, 62, 66));
-    this.addSlot(new Slot(inventory, 2, 80, 66));
-    this.addSlot(new Slot(inventory, 3, 98, 66));
-    this.addSlot(new Slot(inventory, 4, 116, 66));
-
-    this.addSlot(new Slot(inventory, 5, 44, 84));
-    this.addSlot(new Slot(inventory, 6, 62, 84));
-    this.addSlot(new Slot(inventory, 7, 80, 84));
-    this.addSlot(new Slot(inventory, 8, 98, 84));
-    this.addSlot(new Slot(inventory, 9,  116, 84));
-
-    this.addSlot(new Slot(inventory, 10, 44, 102));
-    this.addSlot(new Slot(inventory, 11, 62, 102));
-    this.addSlot(new Slot(inventory, 12, 80, 102));
-    this.addSlot(new Slot(inventory, 13, 98, 102));
-    this.addSlot(new Slot(inventory, 14, 116, 102));
-
+    for (int row = 0; row < CabinetBlockEntity.ROWS; row++) {
+      for (int col = 0; col < CabinetBlockEntity.COLUMNS; col++) {
+        this.addSlot(new Slot(inventory, col + row * CabinetBlockEntity.COLUMNS, 62 + col * 18, 34 + row * 18));
+      }
+    }
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);
-    addProperties(arrayPropertyDelegate);
   }
 
   @Override
@@ -76,7 +55,6 @@ public class CabinetScreenHandler extends ScreenHandler {
         slot.markDirty();
       }
     }
-
     return newStack;
   }
 
@@ -85,17 +63,20 @@ public class CabinetScreenHandler extends ScreenHandler {
     return this.inventory.canPlayerUse(player);
   }
 
+  @Override
+  public void onClosed(PlayerEntity player) {
+    super.onClosed(player);
+    this.inventory.onClose(player);
+  }
+
   private void addPlayerInventory(PlayerInventory playerInventory) {
-    for (int i = 0; i < 3; ++i) {
-      for (int l = 0; l < 9; ++l) {
+    for (int i = 0; i < 3; ++i)
+      for (int l = 0; l < 9; ++l)
         this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
-      }
-    }
   }
 
   private void addPlayerHotbar(PlayerInventory playerInventory) {
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i < 9; ++i)
       this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
-    }
   }
 }

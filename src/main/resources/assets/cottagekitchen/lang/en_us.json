@@ -13,7 +13,9 @@
   "block.cottagekitchen.fruity_wallpaper_strawberry": "Strawberry Wallpaper",
   "block.cottagekitchen.mushroom_wallpaper": "Mushroom Wallpaper",
 
-  "creativetab.cottagekitchen": "Fae & Feather's Cottage Kitchen",
+  "creativetab.cottagekitchen": "Cottage Kitchen Blocks",
+  "creativetab.cottagekitchen.tiles": "Cottage Kitchen Tiles",
+  "creativetab.cottagekitchen.boards_panels": "Cottage Kitchen Boards and Panels",
 
   "block.cottagekitchen.panel_acacia_block": "Acacia Panel",
   "block.cottagekitchen.panel_acacia_end": "Acacia Panel (End)",
@@ -178,6 +180,7 @@
   "block.cottagekitchen.kitchen_corner_counter_spruce": "Spruce Kitchen Corner Counter",
   "block.cottagekitchen.kitchen_corner_counter_warped": "Warped Kitchen Corner Counter",
 
+  "block.cottagekitchen.kitchen_cabinet": "Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_acacia": "Acacia Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_birch": "Birch Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_cherry": "Cherry Kitchen Cabinet",

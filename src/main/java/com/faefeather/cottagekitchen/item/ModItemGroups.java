@@ -11,10 +11,10 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public class ModItemGroups {
-  public static final ItemGroup AMBER_HOLLOWS_GROUP = Registry.register(Registries.ITEM_GROUP,
-      new Identifier(CottageKitchen.MOD_ID, "cottagekitchen"),
-      FabricItemGroup.builder().displayName(Text.translatable("creativetab.cottagekitchen"))
-          .icon(() -> new ItemStack(ModBlocks.OVERGROWN_COBBLESTONE)).entries((displayContext, entries) -> {
+  public static final ItemGroup BOARDS_PANELS_GROUP = Registry.register(Registries.ITEM_GROUP,
+      new Identifier(CottageKitchen.MOD_ID, "cottagekitchen.boards_panels"),
+      FabricItemGroup.builder().displayName(Text.translatable("creativetab.cottagekitchen.boards_panels"))
+          .icon(() -> new ItemStack(ModBlocks.BOARDS_MAGENTA)).entries((displayContext, entries) -> {
             entries.add(ModBlocks.BOARDS_ACACIA);
             entries.add(ModBlocks.BOARDS_BAMBOO);
             entries.add(ModBlocks.BOARDS_BIRCH);
@@ -43,106 +43,6 @@ public class ModItemGroups {
             entries.add(ModBlocks.BOARDS_WARPED);
             entries.add(ModBlocks.BOARDS_WHITE);
             entries.add(ModBlocks.BOARDS_YELLOW);
-
-            entries.add(ModBlocks.KITCHEN_CABINET_ACACIA);
-            entries.add(ModBlocks.KITCHEN_CABINET_BIRCH);
-            entries.add(ModBlocks.KITCHEN_CABINET_CHERRY);
-            entries.add(ModBlocks.KITCHEN_CABINET_CRIMSON);
-            entries.add(ModBlocks.KITCHEN_CABINET_DARK_OAK);
-            entries.add(ModBlocks.KITCHEN_CABINET_JUNGLE);
-            entries.add(ModBlocks.KITCHEN_CABINET_MANGROVE);
-            entries.add(ModBlocks.KITCHEN_CABINET_OAK);
-            entries.add(ModBlocks.KITCHEN_CABINET_SPRUCE);
-            entries.add(ModBlocks.KITCHEN_CABINET_WARPED);
-
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_ACACIA);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_BIRCH);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_CHERRY);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_CRIMSON);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_DARK_OAK);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_JUNGLE);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_MANGROVE);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_OAK);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_SPRUCE);
-            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_WARPED);
-
-            entries.add(ModBlocks.KITCHEN_COUNTER_ACACIA);
-            entries.add(ModBlocks.KITCHEN_COUNTER_BIRCH);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CHERRY);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CRIMSON);
-            entries.add(ModBlocks.KITCHEN_COUNTER_DARK_OAK);
-            entries.add(ModBlocks.KITCHEN_COUNTER_JUNGLE);
-            entries.add(ModBlocks.KITCHEN_COUNTER_MANGROVE);
-            entries.add(ModBlocks.KITCHEN_COUNTER_OAK);
-            entries.add(ModBlocks.KITCHEN_COUNTER_SPRUCE);
-            entries.add(ModBlocks.KITCHEN_COUNTER_WARPED);
-
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_ACACIA);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_BIRCH);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_CHERRY);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_CRIMSON);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_DARK_OAK);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_JUNGLE);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_MANGROVE);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_OAK);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_SPRUCE);
-            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_WARPED);
-
-            entries.add(ModBlocks.KITCHEN_SINK_ACACIA);
-            entries.add(ModBlocks.KITCHEN_SINK_BIRCH);
-            entries.add(ModBlocks.KITCHEN_SINK_CHERRY);
-            entries.add(ModBlocks.KITCHEN_SINK_CRIMSON);
-            entries.add(ModBlocks.KITCHEN_SINK_DARK_OAK);
-            entries.add(ModBlocks.KITCHEN_SINK_JUNGLE);
-            entries.add(ModBlocks.KITCHEN_SINK_MANGROVE);
-            entries.add(ModBlocks.KITCHEN_SINK_OAK);
-            entries.add(ModBlocks.KITCHEN_SINK_SPRUCE);
-            entries.add(ModBlocks.KITCHEN_SINK_WARPED);
-
-            entries.add(ModBlocks.FLORAL_WALLPAPER_BLACK);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_BLUE);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_GRAY);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_GREEN);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_MAGENTA);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_PURPLE);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_RED);
-            entries.add(ModBlocks.FLORAL_WALLPAPER_WHITE);
-            entries.add(ModBlocks.FRUITY_WALLPAPER_LEMON);
-            entries.add(ModBlocks.FRUITY_WALLPAPER_LIME);
-            entries.add(ModBlocks.FRUITY_WALLPAPER_ORANGE);
-            entries.add(ModBlocks.FRUITY_WALLPAPER_STRAWBERRY);
-            entries.add(ModBlocks.MUSHROOM_WALLPAPER);
-
-            entries.add(ModBlocks.OVERGROWN_COBBLESTONE);
-            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_BLUE_FLOWER);
-            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_PINK_FLOWER);
-            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_PURPLE_FLOWER);
-            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_YELLOW_FLOWER);
-
-            entries.add(ModBlocks.LARGE_TILE_AMETHYST);
-            entries.add(ModBlocks.LARGE_TILE_BLACK);
-            entries.add(ModBlocks.LARGE_TILE_BLUE);
-            entries.add(ModBlocks.LARGE_TILE_BROWN);
-            entries.add(ModBlocks.LARGE_TILE_CRIMSON);
-            entries.add(ModBlocks.LARGE_TILE_CYAN);
-            entries.add(ModBlocks.LARGE_TILE_DIAMOND);
-            entries.add(ModBlocks.LARGE_TILE_EMERALD);
-            entries.add(ModBlocks.LARGE_TILE_GOLD);
-            entries.add(ModBlocks.LARGE_TILE_GRAY);
-            entries.add(ModBlocks.LARGE_TILE_GREEN);
-            entries.add(ModBlocks.LARGE_TILE_LIGHT_BLUE);
-            entries.add(ModBlocks.LARGE_TILE_LIGHT_GRAY);
-            entries.add(ModBlocks.LARGE_TILE_LIME);
-            entries.add(ModBlocks.LARGE_TILE_MAGENTA);
-            entries.add(ModBlocks.LARGE_TILE_NETHER_BRICK);
-            entries.add(ModBlocks.LARGE_TILE_NETHER_BRICK_RED);
-            entries.add(ModBlocks.LARGE_TILE_ORANGE);
-            entries.add(ModBlocks.LARGE_TILE_PINK);
-            entries.add(ModBlocks.LARGE_TILE_PURPLE);
-            entries.add(ModBlocks.LARGE_TILE_RED);
-            entries.add(ModBlocks.LARGE_TILE_WARPED);
-            entries.add(ModBlocks.LARGE_TILE_WHITE);
-            entries.add(ModBlocks.LARGE_TILE_YELLOW);
 
             entries.add(ModBlocks.PANEL_ACACIA_BLOCK);
             entries.add(ModBlocks.PANEL_ACACIA_END);
@@ -228,23 +128,35 @@ public class ModItemGroups {
             entries.add(ModBlocks.PANEL_YELLOW_BLOCK);
             entries.add(ModBlocks.PANEL_YELLOW_END);
             entries.add(ModBlocks.PANEL_YELLOW_MIDDLE);
-
-            entries.add(ModBlocks.PLASTER_BLACK);
-            entries.add(ModBlocks.PLASTER_BLUE);
-            entries.add(ModBlocks.PLASTER_BROWN);
-            entries.add(ModBlocks.PLASTER_CYAN);
-            entries.add(ModBlocks.PLASTER_GRAY);
-            entries.add(ModBlocks.PLASTER_GREEN);
-            entries.add(ModBlocks.PLASTER_LIGHT_BLUE);
-            entries.add(ModBlocks.PLASTER_LIGHT_GRAY);
-            entries.add(ModBlocks.PLASTER_LIME);
-            entries.add(ModBlocks.PLASTER_MAGENTA);
-            entries.add(ModBlocks.PLASTER_ORANGE);
-            entries.add(ModBlocks.PLASTER_PINK);
-            entries.add(ModBlocks.PLASTER_PURPLE);
-            entries.add(ModBlocks.PLASTER_RED);
-            entries.add(ModBlocks.PLASTER_WHITE);
-            entries.add(ModBlocks.PLASTER_YELLOW);
+          }).build());
+  public static final ItemGroup TILES_GROUP = Registry.register(Registries.ITEM_GROUP,
+      new Identifier(CottageKitchen.MOD_ID, "cottagekitchen.tiles"),
+      FabricItemGroup.builder().displayName(Text.translatable("creativetab.cottagekitchen.tiles"))
+          .icon(() -> new ItemStack(ModBlocks.TILE_WARPED_NETHER_BRICK_RED)).entries((displayContext, entries) -> {
+            entries.add(ModBlocks.LARGE_TILE_AMETHYST);
+            entries.add(ModBlocks.LARGE_TILE_BLACK);
+            entries.add(ModBlocks.LARGE_TILE_BLUE);
+            entries.add(ModBlocks.LARGE_TILE_BROWN);
+            entries.add(ModBlocks.LARGE_TILE_CRIMSON);
+            entries.add(ModBlocks.LARGE_TILE_CYAN);
+            entries.add(ModBlocks.LARGE_TILE_DIAMOND);
+            entries.add(ModBlocks.LARGE_TILE_EMERALD);
+            entries.add(ModBlocks.LARGE_TILE_GOLD);
+            entries.add(ModBlocks.LARGE_TILE_GRAY);
+            entries.add(ModBlocks.LARGE_TILE_GREEN);
+            entries.add(ModBlocks.LARGE_TILE_LIGHT_BLUE);
+            entries.add(ModBlocks.LARGE_TILE_LIGHT_GRAY);
+            entries.add(ModBlocks.LARGE_TILE_LIME);
+            entries.add(ModBlocks.LARGE_TILE_MAGENTA);
+            entries.add(ModBlocks.LARGE_TILE_NETHER_BRICK);
+            entries.add(ModBlocks.LARGE_TILE_NETHER_BRICK_RED);
+            entries.add(ModBlocks.LARGE_TILE_ORANGE);
+            entries.add(ModBlocks.LARGE_TILE_PINK);
+            entries.add(ModBlocks.LARGE_TILE_PURPLE);
+            entries.add(ModBlocks.LARGE_TILE_RED);
+            entries.add(ModBlocks.LARGE_TILE_WARPED);
+            entries.add(ModBlocks.LARGE_TILE_WHITE);
+            entries.add(ModBlocks.LARGE_TILE_YELLOW);
 
             entries.add(ModBlocks.TILE_AMETHYST);
             entries.add(ModBlocks.TILE_AMETHYST_DIAMOND);
@@ -307,6 +219,102 @@ public class ModItemGroups {
             entries.add(ModBlocks.TILE_WHITE_YELLOW);
             entries.add(ModBlocks.TILE_YELLOW);
             entries.add(ModBlocks.TILE_YELLOW_ORANGE);
+          }).build());
+  public static final ItemGroup COTTAGE_KITCHEN_GROUP = Registry.register(Registries.ITEM_GROUP,
+      new Identifier(CottageKitchen.MOD_ID, "cottagekitchen"),
+      FabricItemGroup.builder().displayName(Text.translatable("creativetab.cottagekitchen"))
+          .icon(() -> new ItemStack(ModBlocks.OVERGROWN_COBBLESTONE)).entries((displayContext, entries) -> {
+            entries.add(ModBlocks.KITCHEN_CABINET_ACACIA);
+            entries.add(ModBlocks.KITCHEN_CABINET_BIRCH);
+            entries.add(ModBlocks.KITCHEN_CABINET_CHERRY);
+            entries.add(ModBlocks.KITCHEN_CABINET_CRIMSON);
+            entries.add(ModBlocks.KITCHEN_CABINET_DARK_OAK);
+            entries.add(ModBlocks.KITCHEN_CABINET_JUNGLE);
+            entries.add(ModBlocks.KITCHEN_CABINET_MANGROVE);
+            entries.add(ModBlocks.KITCHEN_CABINET_OAK);
+            entries.add(ModBlocks.KITCHEN_CABINET_SPRUCE);
+            entries.add(ModBlocks.KITCHEN_CABINET_WARPED);
+
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_ACACIA);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_BIRCH);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_CHERRY);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_CRIMSON);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_DARK_OAK);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_JUNGLE);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_MANGROVE);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_OAK);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_SPRUCE);
+            entries.add(ModBlocks.KITCHEN_CORNER_CABINET_WARPED);
+
+            entries.add(ModBlocks.KITCHEN_COUNTER_ACACIA);
+            entries.add(ModBlocks.KITCHEN_COUNTER_BIRCH);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CHERRY);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CRIMSON);
+            entries.add(ModBlocks.KITCHEN_COUNTER_DARK_OAK);
+            entries.add(ModBlocks.KITCHEN_COUNTER_JUNGLE);
+            entries.add(ModBlocks.KITCHEN_COUNTER_MANGROVE);
+            entries.add(ModBlocks.KITCHEN_COUNTER_OAK);
+            entries.add(ModBlocks.KITCHEN_COUNTER_SPRUCE);
+            entries.add(ModBlocks.KITCHEN_COUNTER_WARPED);
+
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_ACACIA);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_BIRCH);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_CHERRY);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_CRIMSON);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_DARK_OAK);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_JUNGLE);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_MANGROVE);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_OAK);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_SPRUCE);
+            entries.add(ModBlocks.KITCHEN_COUNTER_CORNER_WARPED);
+
+            entries.add(ModBlocks.KITCHEN_SINK_ACACIA);
+            entries.add(ModBlocks.KITCHEN_SINK_BIRCH);
+            entries.add(ModBlocks.KITCHEN_SINK_CHERRY);
+            entries.add(ModBlocks.KITCHEN_SINK_CRIMSON);
+            entries.add(ModBlocks.KITCHEN_SINK_DARK_OAK);
+            entries.add(ModBlocks.KITCHEN_SINK_JUNGLE);
+            entries.add(ModBlocks.KITCHEN_SINK_MANGROVE);
+            entries.add(ModBlocks.KITCHEN_SINK_OAK);
+            entries.add(ModBlocks.KITCHEN_SINK_SPRUCE);
+            entries.add(ModBlocks.KITCHEN_SINK_WARPED);
+
+            entries.add(ModBlocks.FLORAL_WALLPAPER_BLACK);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_BLUE);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_GRAY);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_GREEN);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_MAGENTA);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_PURPLE);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_RED);
+            entries.add(ModBlocks.FLORAL_WALLPAPER_WHITE);
+            entries.add(ModBlocks.FRUITY_WALLPAPER_LEMON);
+            entries.add(ModBlocks.FRUITY_WALLPAPER_LIME);
+            entries.add(ModBlocks.FRUITY_WALLPAPER_ORANGE);
+            entries.add(ModBlocks.FRUITY_WALLPAPER_STRAWBERRY);
+            entries.add(ModBlocks.MUSHROOM_WALLPAPER);
+
+            entries.add(ModBlocks.OVERGROWN_COBBLESTONE);
+            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_BLUE_FLOWER);
+            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_PINK_FLOWER);
+            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_PURPLE_FLOWER);
+            entries.add(ModBlocks.OVERGROWN_COBBLESTONE_YELLOW_FLOWER);
+
+            entries.add(ModBlocks.PLASTER_BLACK);
+            entries.add(ModBlocks.PLASTER_BLUE);
+            entries.add(ModBlocks.PLASTER_BROWN);
+            entries.add(ModBlocks.PLASTER_CYAN);
+            entries.add(ModBlocks.PLASTER_GRAY);
+            entries.add(ModBlocks.PLASTER_GREEN);
+            entries.add(ModBlocks.PLASTER_LIGHT_BLUE);
+            entries.add(ModBlocks.PLASTER_LIGHT_GRAY);
+            entries.add(ModBlocks.PLASTER_LIME);
+            entries.add(ModBlocks.PLASTER_MAGENTA);
+            entries.add(ModBlocks.PLASTER_ORANGE);
+            entries.add(ModBlocks.PLASTER_PINK);
+            entries.add(ModBlocks.PLASTER_PURPLE);
+            entries.add(ModBlocks.PLASTER_RED);
+            entries.add(ModBlocks.PLASTER_WHITE);
+            entries.add(ModBlocks.PLASTER_YELLOW);
 
             entries.add(ModBlocks.KITCHEN_STOVE);
             entries.add(ModBlocks.DRYING_HERBS);
