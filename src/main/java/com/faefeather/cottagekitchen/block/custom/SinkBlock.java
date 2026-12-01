@@ -9,6 +9,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsage;
 import net.minecraft.item.Items;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.potion.PotionUtil;
+import net.minecraft.potion.Potions;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -53,13 +55,20 @@ public class SinkBlock extends HorizontalFacingBlock {
   @Override
   public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
     ItemStack heldItem = player.getStackInHand(hand);
-    if (!heldItem.isOf(Items.BUCKET)) {
+    if (!heldItem.isOf(Items.BUCKET) && !heldItem.isOf(Items.GLASS_BOTTLE)) {
       return ActionResult.PASS;
     }
 
     if (!world.isClient) {
-      player.setStackInHand(hand, ItemUsage.exchangeStack(heldItem, player, new ItemStack(Items.WATER_BUCKET)));
-      world.playSound(null, pos, SoundEvents.ITEM_BUCKET_FILL, SoundCategory.BLOCKS, 1.0f, 1.0f);
+      if (heldItem.isOf(Items.BUCKET)) {
+        player.setStackInHand(hand, ItemUsage.exchangeStack(heldItem, player, new ItemStack(Items.WATER_BUCKET)));
+        world.playSound(null, pos, SoundEvents.ITEM_BUCKET_FILL, SoundCategory.BLOCKS, 1.0f, 1.0f);
+      } else {
+        ItemStack waterBottle = PotionUtil.setPotion(new ItemStack(Items.POTION), Potions.WATER);
+        player.setStackInHand(hand, ItemUsage.exchangeStack(heldItem, player, waterBottle));
+        world.playSound(null, pos, SoundEvents.ITEM_BOTTLE_FILL, SoundCategory.BLOCKS, 1.0f, 1.0f);
+      }
+
 
       if (state.get(WATER_STAGE) == 0) {
         world.setBlockState(pos, state.with(WATER_STAGE, 1), Block.NOTIFY_ALL);
