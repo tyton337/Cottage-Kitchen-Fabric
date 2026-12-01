@@ -1,8 +1,0 @@
-{
-	"variants": {
-		"facing=north": { "model": "cottagekitchen:block/kitchen_sink_warped" },
-		"facing=east": { "model": "cottagekitchen:block/kitchen_sink_warped", "y": 90 },
-		"facing=south": { "model": "cottagekitchen:block/kitchen_sink_warped", "y": 180 },
-		"facing=west": { "model": "cottagekitchen:block/kitchen_sink_warped", "y": 270 }
-	}
-}

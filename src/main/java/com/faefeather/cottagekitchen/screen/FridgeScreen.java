@@ -11,14 +11,15 @@ import net.minecraft.util.Identifier;
 
 public class FridgeScreen extends HandledScreen<FridgeScreenHandler> {
   private static final Identifier TEXTURE = new Identifier(CottageKitchen.MOD_ID, "textures/gui/fridge_gui.png");
+
   public FridgeScreen(FridgeScreenHandler handler, PlayerInventory inventory, Text title) {
     super(handler, inventory, title);
+    this.backgroundHeight = 222;
   }
 
   @Override
   protected void init() {
     super.init();
-    titleY = 1000;
     playerInventoryTitleY = 1000;
   }
 

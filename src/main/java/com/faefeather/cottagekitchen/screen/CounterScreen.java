@@ -18,7 +18,6 @@ public class CounterScreen extends HandledScreen<CounterScreenHandler> {
   @Override
   protected void init() {
     super.init();
-    titleY = 1000;
     playerInventoryTitleY = 1000;
   }
 

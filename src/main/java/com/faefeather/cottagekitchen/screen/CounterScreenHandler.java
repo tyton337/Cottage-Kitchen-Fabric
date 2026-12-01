@@ -19,47 +19,35 @@ public class CounterScreenHandler extends ScreenHandler {
 
   public CounterScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
     this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()),
-        new ArrayPropertyDelegate(27));
+        new ArrayPropertyDelegate(15));
   }
 
   public CounterScreenHandler(int syncId, PlayerInventory playerInventory,
                               BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
     super(ModScreenHandlers.COUNTER_SCREEN_HANDLER, syncId);
-    checkSize((Inventory) blockEntity, 27);
+    checkSize((Inventory) blockEntity, 15);
     this.inventory = ((Inventory) blockEntity);
     inventory.onOpen(playerInventory.player);
     this.propertyDelegate = arrayPropertyDelegate;
     this.blockEntity = ((CounterBlockEntity) blockEntity);
 
-    this.addSlot(new Slot(inventory, 0, 8, 84));
-    this.addSlot(new Slot(inventory, 1, 26, 84));
-    this.addSlot(new Slot(inventory, 2, 44, 84));
-    this.addSlot(new Slot(inventory, 3, 62, 84));
-    this.addSlot(new Slot(inventory, 4, 80, 84));
-    this.addSlot(new Slot(inventory, 5, 98, 84));
-    this.addSlot(new Slot(inventory, 6, 116, 84));
-    this.addSlot(new Slot(inventory, 7, 134, 84));
-    this.addSlot(new Slot(inventory, 8, 152, 84));
+    this.addSlot(new Slot(inventory, 0, 44, 17));
+    this.addSlot(new Slot(inventory, 1, 62, 17));
+    this.addSlot(new Slot(inventory, 2, 80, 17));
+    this.addSlot(new Slot(inventory, 3, 98, 17));
+    this.addSlot(new Slot(inventory, 4, 116, 17));
 
-    this.addSlot(new Slot(inventory, 9, 8, 102));
-    this.addSlot(new Slot(inventory, 10, 26, 102));
-    this.addSlot(new Slot(inventory, 11, 44, 102));
-    this.addSlot(new Slot(inventory, 12, 62, 102));
-    this.addSlot(new Slot(inventory, 13, 80, 102));
-    this.addSlot(new Slot(inventory, 14, 98, 102));
-    this.addSlot(new Slot(inventory, 15, 116, 102));
-    this.addSlot(new Slot(inventory, 16, 134, 102));
-    this.addSlot(new Slot(inventory, 17, 152, 102));
+    this.addSlot(new Slot(inventory, 5, 44, 35));
+    this.addSlot(new Slot(inventory, 6, 62, 35));
+    this.addSlot(new Slot(inventory, 7, 80, 35));
+    this.addSlot(new Slot(inventory, 8, 98, 35));
+    this.addSlot(new Slot(inventory, 9, 116, 35));
 
-    this.addSlot(new Slot(inventory, 18, 8, 120));
-    this.addSlot(new Slot(inventory, 19, 26, 120));
-    this.addSlot(new Slot(inventory, 20, 44, 120));
-    this.addSlot(new Slot(inventory, 21, 62, 120));
-    this.addSlot(new Slot(inventory, 22, 80, 120));
-    this.addSlot(new Slot(inventory, 23, 98, 120));
-    this.addSlot(new Slot(inventory, 24, 116, 120));
-    this.addSlot(new Slot(inventory, 25, 134, 120));
-    this.addSlot(new Slot(inventory, 26, 152, 120));
+    this.addSlot(new Slot(inventory, 10, 44, 53));
+    this.addSlot(new Slot(inventory, 11, 62, 53));
+    this.addSlot(new Slot(inventory, 12, 80, 53));
+    this.addSlot(new Slot(inventory, 13, 98, 53));
+    this.addSlot(new Slot(inventory, 14, 116, 53));
 
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);

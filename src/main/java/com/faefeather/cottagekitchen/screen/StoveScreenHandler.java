@@ -14,6 +14,8 @@ import net.minecraft.screen.slot.Slot;
 import net.minecraft.server.network.ServerPlayerEntity;
 
 public class StoveScreenHandler extends ScreenHandler {
+  private static final int TOP = 12;
+
   private final Inventory inventory;
   private final PropertyDelegate propertyDelegate;
   public final StoveBlockEntity blockEntity;
@@ -32,15 +34,18 @@ public class StoveScreenHandler extends ScreenHandler {
     this.propertyDelegate = delegate;
     this.blockEntity = (StoveBlockEntity) blockEntity;
 
-    this.addSlot(new InputSlot(inventory, 0, 34, 6));
-    this.addSlot(new InputSlot(inventory, 1, 54, 6));
-    this.addSlot(new InputSlot(inventory, 2, 34, 26));
-    this.addSlot(new InputSlot(inventory, 3, 54, 26));
-    this.addSlot(new InputSlot(inventory, 4, 44, 63));
-    this.addSlot(new OutputSlot(this.blockEntity, 5, 108, 25));
-    this.addSlot(new OutputSlot(this.blockEntity, 6, 128, 25));
-    this.addSlot(new OutputSlot(this.blockEntity, 7, 108, 45));
-    this.addSlot(new OutputSlot(this.blockEntity, 8, 128, 45));
+    // Inputs
+    this.addSlot(new InputSlot(inventory, 0, 34, 6 + TOP));
+    this.addSlot(new InputSlot(inventory, 1, 54, 6 + TOP));
+    this.addSlot(new InputSlot(inventory, 2, 34, 26 + TOP));
+    this.addSlot(new InputSlot(inventory, 3, 54, 26 + TOP));
+    // Fuel
+    this.addSlot(new InputSlot(inventory, 4, 44, 63 + TOP));
+    // Outputs
+    this.addSlot(new OutputSlot(this.blockEntity, 5, 108, 25 + TOP));
+    this.addSlot(new OutputSlot(this.blockEntity, 6, 128, 25 + TOP));
+    this.addSlot(new OutputSlot(this.blockEntity, 7, 108, 45 + TOP));
+    this.addSlot(new OutputSlot(this.blockEntity, 8, 128, 45 + TOP));
 
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);
@@ -124,7 +129,7 @@ public class StoveScreenHandler extends ScreenHandler {
         if (!this.insertItem(originalStack, this.inventory.size(), this.slots.size(), true)) {
           return ItemStack.EMPTY;
         }
-      } else if (!this.insertItem(originalStack, 0, 5, false)) { // player -> inputs + fuel only
+      } else if (!this.insertItem(originalStack, 0, 5, false)) {
         return ItemStack.EMPTY;
       }
 
@@ -150,11 +155,11 @@ public class StoveScreenHandler extends ScreenHandler {
   private void addPlayerInventory(PlayerInventory playerInventory) {
     for (int i = 0; i < 3; ++i)
       for (int l = 0; l < 9; ++l)
-        this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+        this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + TOP + i * 18));
   }
 
   private void addPlayerHotbar(PlayerInventory playerInventory) {
     for (int i = 0; i < 9; ++i)
-      this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+      this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142 + TOP));
   }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "cottagekitchen:block/panel_lime_end",
+    "side": "cottagekitchen:block/panel_lime_side"
+  }
+}

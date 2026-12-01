@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-30T00:37:24.3556376	Cottage Kitchen/Recipes
+// 1.20.1	2026-11-30T18:45:38.7092901	Cottage Kitchen/Recipes
 a52b8f266ec3f5232031f9983483d77bd7d3cdc8 data\cottagekitchen\advancements\recipes\misc\panel_magenta_block.json
 f468c150ade0ff56de3efddba796500609674487 data\cottagekitchen\recipes\panel_mangrove_block.json
 887dbde1576ee29806cab5ac846a41d2ea642bcf data\cottagekitchen\recipes\boards_spruce.json
@@ -414,8 +414,8 @@ ddef9e64ad5be2bb0a7f0f90e293ad153144a5d4 data\cottagekitchen\recipes\panel_bambo
 b9bcf81be9abff2ce875c4033499a6e3a7762b41 data\cottagekitchen\recipes\kitchen_corner_counter_mangrove.json
 73dc6cee3f33fdea697c65954ed68260a0603798 data\cottagekitchen\advancements\recipes\building_blocks\plaster_white.json
 a7f21c90fdf1f000ad1cfd4fbd0677c108c13ab4 data\cottagekitchen\advancements\recipes\misc\panel_lime_block.json
-9f15f509601190758d33d131f4c3e44611b61e54 data\cottagekitchen\advancements\recipes\building_blocks\boards_mangrove.json
 dec31039cee50913ac2362f2dfe0a52a9c6c1263 data\cottagekitchen\advancements\recipes\building_blocks\boards_light_blue.json
+9f15f509601190758d33d131f4c3e44611b61e54 data\cottagekitchen\advancements\recipes\building_blocks\boards_mangrove.json
 05f85e5412b3cb1870f275f6ace04f81fe0eb680 data\cottagekitchen\advancements\recipes\building_blocks\floral_wallpaper_black.json
 a7dbfae6fa4e2f25110ca10bd38f852fe3966fdf data\cottagekitchen\recipes\panel_lime_end.json
 7707ddfd157a4b65218cb82f033fa7e7c0411627 data\cottagekitchen\advancements\recipes\building_blocks\plaster_green.json

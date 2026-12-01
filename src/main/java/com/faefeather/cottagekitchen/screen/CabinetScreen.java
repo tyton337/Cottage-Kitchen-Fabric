@@ -18,7 +18,6 @@ public class CabinetScreen extends HandledScreen<CabinetScreenHandler> {
   @Override
   protected void init() {
     super.init();
-    titleY = 1000;
     playerInventoryTitleY = 1000;
   }
 

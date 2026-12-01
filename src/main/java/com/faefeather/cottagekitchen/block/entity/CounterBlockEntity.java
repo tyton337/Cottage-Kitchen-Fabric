@@ -20,14 +20,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CounterBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
-  private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(27, ItemStack.EMPTY);
+  private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(15, ItemStack.EMPTY);
   private static final List<Integer> INPUT_SLOTS = new ArrayList<>();
 
   protected final PropertyDelegate propertyDelegate;
 
   public CounterBlockEntity(BlockPos pos, BlockState state) {
     super(ModBlockEntities.COUNTER_BLOCK_ENTITY, pos, state);
-    for(int i = 0; i < 27; i++) {
+    for(int i = 0; i < 15; i++) {
       INPUT_SLOTS.add(i, 0);
     }
     this.propertyDelegate = new PropertyDelegate() {
@@ -43,7 +43,7 @@ public class CounterBlockEntity extends BlockEntity implements ExtendedScreenHan
 
       @Override
       public int size() {
-        return 27;
+        return 15;
       }
     };
   }

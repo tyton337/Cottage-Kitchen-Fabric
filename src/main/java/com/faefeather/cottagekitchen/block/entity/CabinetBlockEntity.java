@@ -40,7 +40,7 @@ public class CabinetBlockEntity extends BlockEntity implements ExtendedScreenHan
 
   @Override
   public Text getDisplayName() {
-    return Text.literal("Kitchen Cabinet");
+    return Text.translatable("block.cottagekitchen.kitchen_cabinet");
   }
 
   @Override

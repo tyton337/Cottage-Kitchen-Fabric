@@ -1,0 +1,8 @@
+{
+  "parent": "cottagekitchen:block/kitchen_cabinet_template",
+  "textures": {
+    "1": "cottagekitchen:block/kitchen_cabinet_oak",
+    "2": "cottagekitchen:block/cabinet_glass_texture",
+    "particle": "cottagekitchen:block/kitchen_cabinet_oak"
+  }
+}

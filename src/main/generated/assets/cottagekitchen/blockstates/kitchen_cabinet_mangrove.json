@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "cottagekitchen:block/kitchen_cabinet_mangrove",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "cottagekitchen:block/kitchen_cabinet_mangrove"
+    },
+    "facing=south": {
+      "model": "cottagekitchen:block/kitchen_cabinet_mangrove",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cottagekitchen:block/kitchen_cabinet_mangrove",
+      "y": 270
+    }
+  }
+}

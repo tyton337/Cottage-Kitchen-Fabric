@@ -1,0 +1,7 @@
+{
+  "parent": "cottagekitchen:block/kitchen_counter_template",
+  "textures": {
+    "0": "cottagekitchen:block/kitchen_counter_birch",
+    "particle": "cottagekitchen:block/kitchen_counter_birch"
+  }
+}

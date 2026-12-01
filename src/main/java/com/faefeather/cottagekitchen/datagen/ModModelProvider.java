@@ -2,6 +2,9 @@ package com.faefeather.cottagekitchen.datagen;
 
 import com.faefeather.cottagekitchen.block.ModBlocks;
 import com.faefeather.cottagekitchen.item.ModItems;
+import com.faefeather.cottagekitchen.util.DecorativeBlockStates;
+import com.faefeather.cottagekitchen.util.KitchenBlockStates;
+import com.faefeather.cottagekitchen.util.SinkBlockStates;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.data.client.BlockStateModelGenerator;
@@ -167,6 +170,10 @@ public class ModModelProvider extends FabricModelProvider {
     blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.TILE_WHITE_YELLOW);
     blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.TILE_YELLOW);
     blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.TILE_YELLOW_ORANGE);
+
+    SinkBlockStates.register(blockStateModelGenerator);
+    DecorativeBlockStates.register(blockStateModelGenerator);
+    KitchenBlockStates.register(blockStateModelGenerator);
   }
 
   @Override

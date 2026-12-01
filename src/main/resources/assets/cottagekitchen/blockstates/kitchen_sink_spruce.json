@@ -1,8 +1,0 @@
-{
-	"variants": {
-		"facing=north": { "model": "cottagekitchen:block/kitchen_sink_spruce" },
-		"facing=east": { "model": "cottagekitchen:block/kitchen_sink_spruce", "y": 90 },
-		"facing=south": { "model": "cottagekitchen:block/kitchen_sink_spruce", "y": 180 },
-		"facing=west": { "model": "cottagekitchen:block/kitchen_sink_spruce", "y": 270 }
-	}
-}

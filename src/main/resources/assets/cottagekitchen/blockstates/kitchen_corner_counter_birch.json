@@ -1,8 +1,0 @@
-{
-	"variants": {
-		"facing=north": { "model": "cottagekitchen:block/kitchen_corner_counter_birch" },
-		"facing=east": { "model": "cottagekitchen:block/kitchen_corner_counter_birch", "y": 90 },
-		"facing=south": { "model": "cottagekitchen:block/kitchen_corner_counter_birch", "y": 180 },
-		"facing=west": { "model": "cottagekitchen:block/kitchen_corner_counter_birch", "y": 270 }
-	}
-}
