@@ -71,12 +71,12 @@ public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
   @Override
   public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
     if (!world.isClient) {
-      NamedScreenHandlerFactory screenHandlerFactory = ((StoveBlockEntity) world.getBlockEntity(pos));
+      NamedScreenHandlerFactory screenHandlerFactory = state.createScreenHandlerFactory(world, pos);
       if (screenHandlerFactory != null) {
         player.openHandledScreen(screenHandlerFactory);
       }
     }
-    return ActionResult.SUCCESS;
+    return ActionResult.success(world.isClient);
   }
 
   @Override

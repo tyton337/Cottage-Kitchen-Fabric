@@ -7,51 +7,32 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
-import net.minecraft.screen.ArrayPropertyDelegate;
-import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 
 public class CounterScreenHandler extends ScreenHandler {
   private final Inventory inventory;
-  private final PropertyDelegate propertyDelegate;
   public final CounterBlockEntity blockEntity;
 
   public CounterScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
-    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()),
-        new ArrayPropertyDelegate(15));
+    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()));
   }
 
-  public CounterScreenHandler(int syncId, PlayerInventory playerInventory,
-                              BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
+  public CounterScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity) {
     super(ModScreenHandlers.COUNTER_SCREEN_HANDLER, syncId);
     checkSize((Inventory) blockEntity, 15);
     this.inventory = ((Inventory) blockEntity);
     inventory.onOpen(playerInventory.player);
-    this.propertyDelegate = arrayPropertyDelegate;
     this.blockEntity = ((CounterBlockEntity) blockEntity);
 
-    this.addSlot(new Slot(inventory, 0, 44, 17));
-    this.addSlot(new Slot(inventory, 1, 62, 17));
-    this.addSlot(new Slot(inventory, 2, 80, 17));
-    this.addSlot(new Slot(inventory, 3, 98, 17));
-    this.addSlot(new Slot(inventory, 4, 116, 17));
-
-    this.addSlot(new Slot(inventory, 5, 44, 35));
-    this.addSlot(new Slot(inventory, 6, 62, 35));
-    this.addSlot(new Slot(inventory, 7, 80, 35));
-    this.addSlot(new Slot(inventory, 8, 98, 35));
-    this.addSlot(new Slot(inventory, 9, 116, 35));
-
-    this.addSlot(new Slot(inventory, 10, 44, 53));
-    this.addSlot(new Slot(inventory, 11, 62, 53));
-    this.addSlot(new Slot(inventory, 12, 80, 53));
-    this.addSlot(new Slot(inventory, 13, 98, 53));
-    this.addSlot(new Slot(inventory, 14, 116, 53));
+    for (int row = 0; row < 3; row++) {
+      for (int col = 0; col < 5; col++) {
+        this.addSlot(new Slot(inventory, col + row * 5, 44 + col * 18, 17 + row * 18));
+      }
+    }
 
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);
-    addProperties(arrayPropertyDelegate);
   }
 
   @Override

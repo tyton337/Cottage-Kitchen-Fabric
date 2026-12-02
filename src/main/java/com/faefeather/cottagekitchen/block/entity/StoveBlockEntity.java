@@ -1,5 +1,6 @@
 package com.faefeather.cottagekitchen.block.entity;
 
+import com.faefeather.cottagekitchen.block.custom.StoveBlock;
 import com.faefeather.cottagekitchen.screen.StoveScreenHandler;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
@@ -19,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.recipe.AbstractCookingRecipe;
+import net.minecraft.recipe.RecipeManager;
 import net.minecraft.recipe.RecipeType;
 import net.minecraft.recipe.SmeltingRecipe;
 import net.minecraft.screen.PropertyDelegate;
@@ -35,6 +37,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Optional;
 
 public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
@@ -51,6 +54,14 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
   private int fuelTime = 0;
 
   private final Object2IntOpenHashMap<Identifier> recipesUsed = new Object2IntOpenHashMap<>();
+
+  private final List<RecipeManager.MatchGetter<Inventory, SmeltingRecipe>> recipeCheckers =
+      List.of(newRecipeChecker(), newRecipeChecker(), newRecipeChecker(), newRecipeChecker());
+  private final SimpleInventory recipeInput = new SimpleInventory(1);
+
+  private static RecipeManager.MatchGetter<Inventory, SmeltingRecipe> newRecipeChecker() {
+    return RecipeManager.createCachedMatchGetter(RecipeType.SMELTING);
+  }
 
   protected final PropertyDelegate propertyDelegate = new PropertyDelegate() {
     @Override
@@ -80,7 +91,25 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
     super(ModBlockEntities.STOVE_BLOCK_ENTITY, pos, state);
   }
 
+  private boolean hasProgress() {
+    for (int p : progress) {
+      if (p > 0) return true;
+    }
+    return false;
+  }
+
   public static void tick(World world, BlockPos pos, BlockState state, StoveBlockEntity be) {
+    // Idle stove: nothing burning, nothing cooling down, and no fuel to start anything with.
+    // Skip all the recipe work, but still turn the lit state off if needed.
+    if (be.burnTime <= 0 && be.inventory.get(FUEL_SLOT).isEmpty() && !be.hasProgress()) {
+      if (state.get(StoveBlock.LIT)) {
+        state = state.with(StoveBlock.LIT, false);
+        world.setBlockState(pos, state, Block.NOTIFY_ALL);
+        markDirty(world, pos, state);
+      }
+      return;
+    }
+
     boolean dirty = false;
 
     if (be.burnTime > 0) {
@@ -98,8 +127,8 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
       ItemStack input = be.inventory.get(i);
       if (input.isEmpty() || !input.isFood()) continue;
 
-      Optional<SmeltingRecipe> match = world.getRecipeManager()
-          .getFirstMatch(RecipeType.SMELTING, new SimpleInventory(input), world);
+      be.recipeInput.setStack(0, input);
+      Optional<SmeltingRecipe> match = be.recipeCheckers.get(i).getFirstMatch(be.recipeInput, world);
       if (match.isEmpty()) continue;
 
       ItemStack result = match.get().getOutput(world.getRegistryManager());
@@ -150,8 +179,8 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
       }
     }
 
-    if (state.get(com.faefeather.cottagekitchen.block.custom.StoveBlock.LIT) != burning) {
-      state = state.with(com.faefeather.cottagekitchen.block.custom.StoveBlock.LIT, burning);
+    if (state.get(StoveBlock.LIT) != burning) {
+      state = state.with(StoveBlock.LIT, burning);
       world.setBlockState(pos, state, Block.NOTIFY_ALL);
       dirty = true;
     }

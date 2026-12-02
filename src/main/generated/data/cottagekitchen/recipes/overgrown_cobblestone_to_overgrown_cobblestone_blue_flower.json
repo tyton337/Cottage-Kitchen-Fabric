@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "count": 1,
-  "ingredient": {
-    "item": "cottagekitchen:overgrown_cobblestone"
-  },
-  "result": "cottagekitchen:overgrown_cobblestone_blue_flower"
-}

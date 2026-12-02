@@ -1,7 +1,0 @@
-{
-  "parent": "cottagekitchen:block/kitchen_corner_counter_template",
-  "textures": {
-    "0": "cottagekitchen:block/kitchen_corner_counter_acacia",
-    "particle": "cottagekitchen:block/kitchen_corner_counter_acacia"
-  }
-}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "cottagekitchen:block/tile_blue_light_blue"
-  }
-}

@@ -6,9 +6,11 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.Inventories;
+import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
-import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
@@ -16,36 +18,13 @@ import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class CounterBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory {
-  private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(15, ItemStack.EMPTY);
-  private static final List<Integer> INPUT_SLOTS = new ArrayList<>();
+  public static final int SIZE = 15;
 
-  protected final PropertyDelegate propertyDelegate;
+  private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(SIZE, ItemStack.EMPTY);
 
   public CounterBlockEntity(BlockPos pos, BlockState state) {
     super(ModBlockEntities.COUNTER_BLOCK_ENTITY, pos, state);
-    for(int i = 0; i < 15; i++) {
-      INPUT_SLOTS.add(i, 0);
-    }
-    this.propertyDelegate = new PropertyDelegate() {
-      @Override
-      public int get(int index) {
-        return INPUT_SLOTS.get(index);
-      }
-
-      @Override
-      public void set(int index, int value) {
-        INPUT_SLOTS.set(index, value);
-      }
-
-      @Override
-      public int size() {
-        return 15;
-      }
-    };
   }
 
   @Override
@@ -55,7 +34,7 @@ public class CounterBlockEntity extends BlockEntity implements ExtendedScreenHan
 
   @Override
   public Text getDisplayName() {
-    return Text.literal("Kitchen Counter");
+    return getCachedState().getBlock().getName();
   }
 
   @Override
@@ -63,9 +42,29 @@ public class CounterBlockEntity extends BlockEntity implements ExtendedScreenHan
     return inventory;
   }
 
+  // ImplementedInventory always returns true here, so the screen would stay open when you walk away
+  @Override
+  public boolean canPlayerUse(PlayerEntity player) {
+    return Inventory.canPlayerUse(this, player);
+  }
+
+  // The contents were never saved before, so they vanished when the world was reloaded
+  @Override
+  protected void writeNbt(NbtCompound nbt) {
+    super.writeNbt(nbt);
+    Inventories.writeNbt(nbt, inventory);
+  }
+
+  @Override
+  public void readNbt(NbtCompound nbt) {
+    super.readNbt(nbt);
+    inventory.replaceAll(ignored -> ItemStack.EMPTY);
+    Inventories.readNbt(nbt, inventory);
+  }
+
   @Nullable
   @Override
   public ScreenHandler createMenu(int syncId, PlayerInventory playerInventory, PlayerEntity player) {
-    return new CounterScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+    return new CounterScreenHandler(syncId, playerInventory, this);
   }
 }

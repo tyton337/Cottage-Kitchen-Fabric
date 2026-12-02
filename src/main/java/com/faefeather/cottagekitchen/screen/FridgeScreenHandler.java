@@ -7,8 +7,6 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
-import net.minecraft.screen.ArrayPropertyDelegate;
-import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 
@@ -19,21 +17,17 @@ public class FridgeScreenHandler extends ScreenHandler {
   private static final int HOTBAR_Y = 161 + (ROWS - 4) * 18;
 
   private final Inventory inventory;
-  private final PropertyDelegate propertyDelegate;
   public final FridgeBlockEntity blockEntity;
 
   public FridgeScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
-    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()),
-        new ArrayPropertyDelegate(54));
+    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()));
   }
 
-  public FridgeScreenHandler(int syncId, PlayerInventory playerInventory,
-                             BlockEntity blockEntity, PropertyDelegate arrayPropertyDelegate) {
+  public FridgeScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity) {
     super(ModScreenHandlers.FRIDGE_SCREEN_HANDLER, syncId);
     checkSize((Inventory) blockEntity, ROWS * COLUMNS);
     this.inventory = ((Inventory) blockEntity);
     inventory.onOpen(playerInventory.player);
-    this.propertyDelegate = arrayPropertyDelegate;
     this.blockEntity = ((FridgeBlockEntity) blockEntity);
 
     for (int row = 0; row < ROWS; row++) {
@@ -41,10 +35,8 @@ public class FridgeScreenHandler extends ScreenHandler {
         this.addSlot(new Slot(inventory, col + row * COLUMNS, 8 + col * 18, 18 + row * 18));
       }
     }
-
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);
-    addProperties(arrayPropertyDelegate);
   }
 
   @Override
@@ -61,14 +53,12 @@ public class FridgeScreenHandler extends ScreenHandler {
       } else if (!this.insertItem(originalStack, 0, this.inventory.size(), false)) {
         return ItemStack.EMPTY;
       }
-
       if (originalStack.isEmpty()) {
         slot.setStack(ItemStack.EMPTY);
       } else {
         slot.markDirty();
       }
     }
-
     return newStack;
   }
 

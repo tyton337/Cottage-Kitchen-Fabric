@@ -17,6 +17,8 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.BlockMirror;
+import net.minecraft.util.BlockRotation;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
@@ -71,7 +73,7 @@ public class SinkBlock extends HorizontalFacingBlock {
 
 
       if (state.get(WATER_STAGE) == 0) {
-        world.setBlockState(pos, state.with(WATER_STAGE, 1), Block.NOTIFY_ALL);
+        world.setBlockState(pos, state.with(WATER_STAGE, 1), Block.NOTIFY_LISTENERS);
         world.scheduleBlockTick(pos, this, STREAM_TICKS);
       }
     }
@@ -84,11 +86,11 @@ public class SinkBlock extends HorizontalFacingBlock {
     if (stage == 0) return;
 
     if (stage >= LAST_STAGE) {
-      world.setBlockState(pos, state.with(WATER_STAGE, 0), Block.NOTIFY_ALL);
+      world.setBlockState(pos, state.with(WATER_STAGE, 0), Block.NOTIFY_LISTENERS);
       return;
     }
 
-    world.setBlockState(pos, state.with(WATER_STAGE, stage + 1), Block.NOTIFY_ALL);
+    world.setBlockState(pos, state.with(WATER_STAGE, stage + 1), Block.NOTIFY_LISTENERS);
     spawnDrip(world, state, pos);
     world.scheduleBlockTick(pos, this, DRIP_INTERVAL);
   }

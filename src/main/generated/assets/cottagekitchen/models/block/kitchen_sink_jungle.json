@@ -1,8 +1,0 @@
-{
-  "parent": "cottagekitchen:block/kitchen_sink_template",
-  "textures": {
-    "1": "cottagekitchen:block/kitchen_sink_texture_white",
-    "2": "cottagekitchen:block/kitchen_counter_jungle",
-    "particle": "cottagekitchen:block/kitchen_counter_jungle"
-  }
-}
