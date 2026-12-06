@@ -1,18 +1,20 @@
 package com.faefeather.cottagekitchen.block.custom;
 
-import com.faefeather.cottagekitchen.block.entity.CabinetBlockEntity;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.block.ShapeContext;
 import net.minecraft.util.math.BlockPos;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.util.shape.VoxelShapes;
+import net.minecraft.world.BlockView;
 
-public class CabinetCornerBlock extends FacingStorageBlock {
+
+public class CabinetCornerBlock extends CabinetBlock {
   public CabinetCornerBlock(Settings settings) {
     super(settings);
   }
 
   @Override
-  public @Nullable BlockEntity createBlockEntity(BlockPos pos, BlockState state) {
-    return new CabinetBlockEntity(pos, state);
+  public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+    return VoxelShapes.fullCube();
   }
 }

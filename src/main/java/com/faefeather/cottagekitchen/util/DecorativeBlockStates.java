@@ -31,18 +31,21 @@ public class DecorativeBlockStates {
   public static void register(BlockStateModelGenerator generator) {
     for (String material : MATERIALS) {
       Block boards = block("boards_" + material);
-      Identifier boardsModel = Models.CUBE_ALL.upload(boards, TextureMap.all(texture("boards_" + material)), generator.modelCollector);
+      Identifier boardsModel = Models.CUBE_ALL.upload(boards, TextureMap.all(texture("boards_" + material)),
+          generator.modelCollector);
       generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(boards).coordinate(boardsVariants(boardsModel)));
       generator.registerParentedItemModel(boards, boardsModel);
 
       Block end = block("panel_" + material + "_end");
       Identifier endModel = Models.CUBE_COLUMN.upload(end,
-          TextureMap.sideEnd(texture("panel_" + material + "_side"), texture("panel_" + material + "_end")), generator.modelCollector);
+          TextureMap.sideEnd(texture("panel_" + material + "_side"), texture("panel_" + material + "_end")),
+          generator.modelCollector);
       generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(end).coordinate(panelVariants(endModel)));
       generator.registerParentedItemModel(end, endModel);
 
       Block middle = block("panel_" + material + "_middle");
-      Identifier middleModel = Models.CUBE_ALL.upload(middle, TextureMap.all(texture("panel_" + material + "_middle")), generator.modelCollector);
+      Identifier middleModel = Models.CUBE_ALL.upload(middle,
+          TextureMap.all(texture("panel_" + material + "_middle")), generator.modelCollector);
       generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(middle).coordinate(panelVariants(middleModel)));
       generator.registerParentedItemModel(middle, middleModel);
     }

@@ -16,8 +16,10 @@ public class ModItems {
   public static final Item PEACE_MUSIC_DISC = registerDisc("peace", ModSounds.PEACE, 73);
   public static final Item SAUDADE_MUSIC_DISC = registerDisc("saudade", ModSounds.SAUDADE, 116);
   public static final Item SUNDAY_MUSIC_DISC = registerDisc("sunday", ModSounds.SUNDAY, 37);
-  public static final Item THE_JOURNEY_BEGINS_MUSIC_DISC = registerDisc("the_journey_begins", ModSounds.THE_JOURNEY_BEGINS, 92);
-  public static final Item THE_JOURNEY_HOME_MUSIC_DISC = registerDisc("the_journey_home", ModSounds.THE_JOURNEY_HOME, 144);
+  public static final Item THE_JOURNEY_BEGINS_MUSIC_DISC = registerDisc("the_journey_begins",
+      ModSounds.THE_JOURNEY_BEGINS, 92);
+  public static final Item THE_JOURNEY_HOME_MUSIC_DISC = registerDisc("the_journey_home", ModSounds.THE_JOURNEY_HOME,
+      144);
   public static final Item VELLICHOR_MUSIC_DISC = registerDisc("vellichor", ModSounds.VELLICHOR, 35);
 
   private static Item registerDisc(String name, SoundEvent sound, int lengthInSeconds) {

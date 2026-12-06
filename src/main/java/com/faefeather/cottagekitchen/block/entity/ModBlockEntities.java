@@ -76,7 +76,7 @@ public class ModBlockEntities {
 
   public static final BlockEntityType<StoveBlockEntity> STOVE_BLOCK_ENTITY =
       Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(CottageKitchen.MOD_ID, "stove_be"),
-          FabricBlockEntityTypeBuilder.create(StoveBlockEntity::new, ModBlocks.KITCHEN_STOVE).build());
+          FabricBlockEntityTypeBuilder.create(StoveBlockEntity::new, ModBlocks.KITCHEN_STOVES).build());
   public static final BlockEntityType<CabinetBlockEntity> CABINET_BLOCK_ENTITY =
       Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(CottageKitchen.MOD_ID, "cabinet_be"),
           FabricBlockEntityTypeBuilder.create(CabinetBlockEntity::new, concat(CABINET_BLOCKS, CORNER_CABINET_BLOCKS)).build());
@@ -85,7 +85,7 @@ public class ModBlockEntities {
           FabricBlockEntityTypeBuilder.create(CounterBlockEntity::new, concat(COUNTER_BLOCKS, CORNER_COUNTER_BLOCKS)).build());
   public static final BlockEntityType<FridgeBlockEntity> FRIDGE_BLOCK_ENTITY =
       Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(CottageKitchen.MOD_ID, "fridge_be"),
-          FabricBlockEntityTypeBuilder.create(FridgeBlockEntity::new, ModBlocks.FRIDGE).build());
+          FabricBlockEntityTypeBuilder.create(FridgeBlockEntity::new, ModBlocks.FRIDGES).build());
 
   public static void registerBlockEntities() {
     CottageKitchen.LOGGER.info("Registering Block Entities for " + CottageKitchen.MOD_ID);

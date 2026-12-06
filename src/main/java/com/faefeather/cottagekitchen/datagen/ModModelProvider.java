@@ -4,6 +4,8 @@ import com.faefeather.cottagekitchen.CottageKitchen;
 import com.faefeather.cottagekitchen.item.ModItems;
 import com.faefeather.cottagekitchen.util.DecorativeBlockStates;
 import com.faefeather.cottagekitchen.util.KitchenBlockStates;
+import com.faefeather.cottagekitchen.util.FridgeBlockStates;
+import com.faefeather.cottagekitchen.util.StoveBlockStates;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.block.Block;
@@ -29,6 +31,8 @@ public class ModModelProvider extends FabricModelProvider {
 
     DecorativeBlockStates.register(blockStateModelGenerator);
     KitchenBlockStates.register(blockStateModelGenerator);
+    StoveBlockStates.register(blockStateModelGenerator);
+    FridgeBlockStates.register(blockStateModelGenerator);
   }
 
   private static boolean isSimpleCube(String path) {

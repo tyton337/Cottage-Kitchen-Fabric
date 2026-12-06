@@ -10,8 +10,10 @@ import net.minecraft.registry.tag.BlockTags;
 
 import java.util.concurrent.CompletableFuture;
 
+
 public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
-  public ModBlockTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+  public ModBlockTagProvider(FabricDataOutput output,
+                             CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
     super(output, registriesFuture);
   }
 
@@ -24,7 +26,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
       if (path.startsWith("tile_") || path.startsWith("large_tile_") || path.startsWith("overgrown_cobblestone")
           || path.startsWith("plaster_")
-          || path.equals("fridge") || path.equals("kitchen_stove") || path.equals("mortar_and_pestle")) {
+          || path.startsWith("fridge") || path.startsWith("kitchen_stove") || path.equals("mortar_and_pestle")) {
         getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE).add(block);
       } else if (path.startsWith("boards_") || path.startsWith("panel_") || path.startsWith("kitchen_")) {
         getOrCreateTagBuilder(BlockTags.AXE_MINEABLE).add(block);

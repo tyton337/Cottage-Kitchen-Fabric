@@ -15,12 +15,14 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModPaintingTagProvider extends FabricTagProvider<PaintingVariant> {
   private static final String[] PAINTINGS = {
-      "amethyst_skies", "billy_goat_overlook", "caramel_hills", "dazzling_night_sky", "frigid_valley",
+      "amethyst_skies", "best_of_friends", "billy_goat_overlook", "caramel_hills", "dazzling_night_sky",
+      "frigid_valley",
       "leaves_from_the_vine", "midnight_hills", "pride_rock", "roaring_waves", "roselight_vale",
-      "second_star_to_the_right", "the_blind_forest", "trans_mountain", "viegos_inferno", "warriors_rest", "wither_cats"
+      "second_star_to_the_right", "the_blind_forest", "trans_mountain", "warriors_rest", "wither_cats"
   };
 
-  public ModPaintingTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+  public ModPaintingTagProvider(FabricDataOutput output,
+                                CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
     super(output, RegistryKeys.PAINTING_VARIANT, registriesFuture);
   }
 

@@ -35,6 +35,7 @@ public class FridgeScreenHandler extends ScreenHandler {
         this.addSlot(new Slot(inventory, col + row * COLUMNS, 8 + col * 18, 18 + row * 18));
       }
     }
+
     addPlayerInventory(playerInventory);
     addPlayerHotbar(playerInventory);
   }
@@ -53,13 +54,21 @@ public class FridgeScreenHandler extends ScreenHandler {
       } else if (!this.insertItem(originalStack, 0, this.inventory.size(), false)) {
         return ItemStack.EMPTY;
       }
+
       if (originalStack.isEmpty()) {
         slot.setStack(ItemStack.EMPTY);
       } else {
         slot.markDirty();
       }
     }
+
     return newStack;
+  }
+
+  @Override
+  public void onClosed(PlayerEntity player) {
+    super.onClosed(player);
+    this.inventory.onClose(player);
   }
 
   @Override

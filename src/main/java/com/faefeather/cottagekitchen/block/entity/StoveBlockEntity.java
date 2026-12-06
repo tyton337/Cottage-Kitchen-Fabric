@@ -99,8 +99,6 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
   }
 
   public static void tick(World world, BlockPos pos, BlockState state, StoveBlockEntity be) {
-    // Idle stove: nothing burning, nothing cooling down, and no fuel to start anything with.
-    // Skip all the recipe work, but still turn the lit state off if needed.
     if (be.burnTime <= 0 && be.inventory.get(FUEL_SLOT).isEmpty() && !be.hasProgress()) {
       if (state.get(StoveBlock.LIT)) {
         state = state.with(StoveBlock.LIT, false);

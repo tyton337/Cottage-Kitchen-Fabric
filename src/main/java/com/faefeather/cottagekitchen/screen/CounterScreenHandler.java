@@ -61,6 +61,12 @@ public class CounterScreenHandler extends ScreenHandler {
   }
 
   @Override
+  public void onClosed(PlayerEntity player) {
+    super.onClosed(player);
+    this.inventory.onClose(player);
+  }
+
+  @Override
   public boolean canUse(PlayerEntity player) {
     return this.inventory.canPlayerUse(player);
   }

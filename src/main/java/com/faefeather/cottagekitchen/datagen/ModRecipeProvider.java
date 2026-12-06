@@ -2,13 +2,12 @@ package com.faefeather.cottagekitchen.datagen;
 
 import com.faefeather.cottagekitchen.CottageKitchen;
 import com.faefeather.cottagekitchen.block.ModBlocks;
+import com.faefeather.cottagekitchen.recipe.FridgeRecipe;
+import com.faefeather.cottagekitchen.recipe.ModRecipes;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.block.Blocks;
-import net.minecraft.data.server.recipe.RecipeJsonProvider;
-import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
-import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
-import net.minecraft.data.server.recipe.SingleItemRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.*;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
@@ -23,10 +22,21 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
   @Override
   public void generate(Consumer<RecipeJsonProvider> exporter) {
-    Ingredient anyPlank = Ingredient.ofItems(Items.ACACIA_PLANKS, Items.BAMBOO_PLANKS, Items.BIRCH_PLANKS, Items.CHERRY_PLANKS, Items.CRIMSON_PLANKS, Items.DARK_OAK_PLANKS, Items.JUNGLE_PLANKS, Items.MANGROVE_PLANKS, Items.OAK_PLANKS, Items.SPRUCE_PLANKS, Items.WARPED_PLANKS);
-    Ingredient anyStripped = Ingredient.ofItems(Items.STRIPPED_ACACIA_LOG, Items.STRIPPED_BAMBOO_BLOCK, Items.STRIPPED_BIRCH_LOG, Items.STRIPPED_CHERRY_LOG, Items.STRIPPED_CRIMSON_STEM, Items.STRIPPED_DARK_OAK_LOG, Items.STRIPPED_JUNGLE_LOG, Items.STRIPPED_MANGROVE_LOG, Items.STRIPPED_OAK_LOG, Items.STRIPPED_SPRUCE_LOG, Items.STRIPPED_WARPED_STEM);
-    Ingredient anyLog = Ingredient.ofItems(Items.ACACIA_LOG, Items.BAMBOO_BLOCK, Items.BIRCH_LOG, Items.CHERRY_LOG, Items.CRIMSON_STEM, Items.DARK_OAK_LOG, Items.JUNGLE_LOG, Items.MANGROVE_LOG, Items.OAK_LOG, Items.SPRUCE_LOG, Items.WARPED_STEM);
-    Ingredient anyCopper = Ingredient.ofItems(Items.COPPER_BLOCK, Items.CUT_COPPER, Items.EXPOSED_COPPER, Items.EXPOSED_CUT_COPPER, Items.OXIDIZED_COPPER, Items.OXIDIZED_CUT_COPPER, Items.WAXED_COPPER_BLOCK, Items.WAXED_CUT_COPPER, Items.WAXED_EXPOSED_COPPER, Items.WAXED_EXPOSED_CUT_COPPER, Items.WAXED_OXIDIZED_COPPER, Items.WAXED_OXIDIZED_CUT_COPPER, Items.WAXED_WEATHERED_COPPER, Items.WAXED_WEATHERED_CUT_COPPER, Items.WEATHERED_COPPER, Items.WEATHERED_CUT_COPPER);
+    Ingredient anyPlank = Ingredient.ofItems(Items.ACACIA_PLANKS, Items.BAMBOO_PLANKS, Items.BIRCH_PLANKS,
+        Items.CHERRY_PLANKS, Items.CRIMSON_PLANKS, Items.DARK_OAK_PLANKS, Items.JUNGLE_PLANKS, Items.MANGROVE_PLANKS,
+        Items.OAK_PLANKS, Items.SPRUCE_PLANKS, Items.WARPED_PLANKS);
+    Ingredient anyStripped = Ingredient.ofItems(Items.STRIPPED_ACACIA_LOG, Items.STRIPPED_BAMBOO_BLOCK,
+        Items.STRIPPED_BIRCH_LOG, Items.STRIPPED_CHERRY_LOG, Items.STRIPPED_CRIMSON_STEM, Items.STRIPPED_DARK_OAK_LOG,
+        Items.STRIPPED_JUNGLE_LOG, Items.STRIPPED_MANGROVE_LOG, Items.STRIPPED_OAK_LOG, Items.STRIPPED_SPRUCE_LOG,
+        Items.STRIPPED_WARPED_STEM);
+    Ingredient anyLog = Ingredient.ofItems(Items.ACACIA_LOG, Items.BAMBOO_BLOCK, Items.BIRCH_LOG, Items.CHERRY_LOG,
+        Items.CRIMSON_STEM, Items.DARK_OAK_LOG, Items.JUNGLE_LOG, Items.MANGROVE_LOG, Items.OAK_LOG, Items.SPRUCE_LOG,
+        Items.WARPED_STEM);
+    Ingredient anyCopper = Ingredient.ofItems(Items.COPPER_BLOCK, Items.CUT_COPPER, Items.EXPOSED_COPPER,
+        Items.EXPOSED_CUT_COPPER, Items.OXIDIZED_COPPER, Items.OXIDIZED_CUT_COPPER, Items.WAXED_COPPER_BLOCK,
+        Items.WAXED_CUT_COPPER, Items.WAXED_EXPOSED_COPPER, Items.WAXED_EXPOSED_CUT_COPPER, Items.WAXED_OXIDIZED_COPPER
+        , Items.WAXED_OXIDIZED_CUT_COPPER, Items.WAXED_WEATHERED_COPPER, Items.WAXED_WEATHERED_CUT_COPPER,
+        Items.WEATHERED_COPPER, Items.WEATHERED_CUT_COPPER);
 
     //Boards
     ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BOARDS_ACACIA, 6)
@@ -225,11 +235,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('F', Items.CORNFLOWER)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
         .criterion(hasItem(Items.CORNFLOWER), conditionsFromItem(Items.CORNFLOWER))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_BLUE_FLOWER)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_BLUE_FLOWER)));
     SingleItemRecipeJsonBuilder.createStonecutting(Ingredient.ofItems(ModBlocks.OVERGROWN_COBBLESTONE),
             RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_BLUE_FLOWER, 1)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, "overgrown_cobblestone_to_overgrown_cobblestone_blue_flower"));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            "overgrown_cobblestone_to_overgrown_cobblestone_blue_flower"));
 
     ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_PINK_FLOWER, 8)
         .pattern("CCC")
@@ -239,11 +251,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('F', Items.PINK_PETALS)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
         .criterion(hasItem(Items.PINK_PETALS), conditionsFromItem(Items.PINK_PETALS))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_PINK_FLOWER)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_PINK_FLOWER)));
     SingleItemRecipeJsonBuilder.createStonecutting(Ingredient.ofItems(ModBlocks.OVERGROWN_COBBLESTONE),
             RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_PINK_FLOWER, 1)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, "overgrown_cobblestone_to_overgrown_cobblestone_pink_flower"));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            "overgrown_cobblestone_to_overgrown_cobblestone_pink_flower"));
 
     ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_PURPLE_FLOWER, 8)
         .pattern("CCC")
@@ -253,11 +267,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('F', Items.ALLIUM)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
         .criterion(hasItem(Items.ALLIUM), conditionsFromItem(Items.ALLIUM))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_PURPLE_FLOWER)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_PURPLE_FLOWER)));
     SingleItemRecipeJsonBuilder.createStonecutting(Ingredient.ofItems(ModBlocks.OVERGROWN_COBBLESTONE),
             RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_PURPLE_FLOWER, 1)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, "overgrown_cobblestone_to_overgrown_cobblestone_purple_flower"));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            "overgrown_cobblestone_to_overgrown_cobblestone_purple_flower"));
 
     ShapedRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_YELLOW_FLOWER, 8)
         .pattern("CCC")
@@ -267,11 +283,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('F', Items.DANDELION)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
         .criterion(hasItem(Items.DANDELION), conditionsFromItem(Items.DANDELION))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_YELLOW_FLOWER)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.OVERGROWN_COBBLESTONE_YELLOW_FLOWER)));
     SingleItemRecipeJsonBuilder.createStonecutting(Ingredient.ofItems(ModBlocks.OVERGROWN_COBBLESTONE),
             RecipeCategory.BUILDING_BLOCKS, ModBlocks.OVERGROWN_COBBLESTONE_YELLOW_FLOWER, 1)
         .criterion(hasItem(ModBlocks.OVERGROWN_COBBLESTONE), conditionsFromItem(ModBlocks.OVERGROWN_COBBLESTONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, "overgrown_cobblestone_to_overgrown_cobblestone_yellow_flower"));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            "overgrown_cobblestone_to_overgrown_cobblestone_yellow_flower"));
 
     //Kitchen Cabinets
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CABINET_ACACIA, 4)
@@ -393,7 +411,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', anyCopper)
         .criterion(hasItem(Items.ACACIA_SLAB), conditionsFromItem(Items.ACACIA_SLAB))
         .criterion(hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_ACACIA)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_ACACIA)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_BIRCH, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -404,7 +423,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.BIRCH_SLAB), conditionsFromItem(Items.BIRCH_SLAB))
         .criterion(hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
         .criterion(hasItem(Items.QUARTZ_BLOCK), conditionsFromItem(Items.QUARTZ_BLOCK))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_BIRCH)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_BIRCH)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_CHERRY, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -415,7 +435,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.CHERRY_SLAB), conditionsFromItem(Items.CHERRY_SLAB))
         .criterion(hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
         .criterion(hasItem(Items.MAGENTA_TERRACOTTA), conditionsFromItem(Items.MAGENTA_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_CHERRY)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_CHERRY)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_CRIMSON, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -426,7 +447,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.CRIMSON_SLAB), conditionsFromItem(Items.CRIMSON_SLAB))
         .criterion(hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
         .criterion(hasItem(Items.NETHER_BRICK), conditionsFromItem(Items.NETHER_BRICK))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_CRIMSON)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_CRIMSON)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_DARK_OAK, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -437,7 +459,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.DARK_OAK_SLAB), conditionsFromItem(Items.DARK_OAK_SLAB))
         .criterion(hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
         .criterion(hasItem(Items.POLISHED_BLACKSTONE), conditionsFromItem(Items.POLISHED_BLACKSTONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_DARK_OAK)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_DARK_OAK)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_JUNGLE, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -448,7 +471,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.JUNGLE_SLAB), conditionsFromItem(Items.JUNGLE_SLAB))
         .criterion(hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
         .criterion(hasItem(Items.LIME_TERRACOTTA), conditionsFromItem(Items.LIME_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_JUNGLE)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_JUNGLE)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_MANGROVE, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -459,7 +483,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.MANGROVE_SLAB), conditionsFromItem(Items.MANGROVE_SLAB))
         .criterion(hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
         .criterion(hasItem(Items.BROWN_TERRACOTTA), conditionsFromItem(Items.BROWN_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_MANGROVE)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_MANGROVE)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_OAK, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -481,7 +506,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.SPRUCE_SLAB), conditionsFromItem(Items.SPRUCE_SLAB))
         .criterion(hasItem(Items.COAL), conditionsFromItem(Items.COAL))
         .criterion(hasItem(Items.YELLOW_TERRACOTTA), conditionsFromItem(Items.YELLOW_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_SPRUCE)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_SPRUCE)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_CORNER_CABINET_WARPED, 4)
         .pattern("S S")
         .pattern("GOG")
@@ -492,7 +518,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.WARPED_SLAB), conditionsFromItem(Items.WARPED_SLAB))
         .criterion(hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
         .criterion(hasItem(Items.RED_NETHER_BRICKS), conditionsFromItem(Items.RED_NETHER_BRICKS))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_WARPED)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_CORNER_CABINET_WARPED)));
 
     //Kitchen Counters
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_ACACIA, 4)
@@ -601,7 +628,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('S', Items.ACACIA_SLAB)
         .input('O', anyCopper)
         .criterion(hasItem(Items.ACACIA_SLAB), conditionsFromItem(Items.ACACIA_SLAB))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_ACACIA)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_ACACIA)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_BIRCH, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -609,7 +637,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.QUARTZ_BLOCK)
         .criterion(hasItem(Items.BIRCH_SLAB), conditionsFromItem(Items.BIRCH_SLAB))
         .criterion(hasItem(Items.QUARTZ_BLOCK), conditionsFromItem(Items.QUARTZ_BLOCK))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_BIRCH)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_BIRCH)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_CHERRY, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -617,7 +646,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.MAGENTA_TERRACOTTA)
         .criterion(hasItem(Items.CHERRY_SLAB), conditionsFromItem(Items.CHERRY_SLAB))
         .criterion(hasItem(Items.MAGENTA_TERRACOTTA), conditionsFromItem(Items.MAGENTA_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_CHERRY)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_CHERRY)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_CRIMSON, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -625,7 +655,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.NETHER_BRICK)
         .criterion(hasItem(Items.CRIMSON_SLAB), conditionsFromItem(Items.CRIMSON_SLAB))
         .criterion(hasItem(Items.NETHER_BRICK), conditionsFromItem(Items.NETHER_BRICK))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_CRIMSON)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_CRIMSON)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_DARK_OAK, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -633,7 +664,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.POLISHED_BLACKSTONE)
         .criterion(hasItem(Items.DARK_OAK_SLAB), conditionsFromItem(Items.DARK_OAK_SLAB))
         .criterion(hasItem(Items.POLISHED_BLACKSTONE), conditionsFromItem(Items.POLISHED_BLACKSTONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_DARK_OAK)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_DARK_OAK)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_JUNGLE, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -641,7 +673,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.LIME_TERRACOTTA)
         .criterion(hasItem(Items.JUNGLE_SLAB), conditionsFromItem(Items.JUNGLE_SLAB))
         .criterion(hasItem(Items.LIME_TERRACOTTA), conditionsFromItem(Items.LIME_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_JUNGLE)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_JUNGLE)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_MANGROVE, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -649,7 +682,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.BROWN_TERRACOTTA)
         .criterion(hasItem(Items.MANGROVE_SLAB), conditionsFromItem(Items.MANGROVE_SLAB))
         .criterion(hasItem(Items.BROWN_TERRACOTTA), conditionsFromItem(Items.BROWN_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_MANGROVE)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_MANGROVE)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_OAK, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -665,7 +699,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.YELLOW_TERRACOTTA)
         .criterion(hasItem(Items.SPRUCE_SLAB), conditionsFromItem(Items.SPRUCE_SLAB))
         .criterion(hasItem(Items.YELLOW_TERRACOTTA), conditionsFromItem(Items.YELLOW_TERRACOTTA))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_SPRUCE)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_SPRUCE)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_COUNTER_CORNER_WARPED, 4)
         .pattern("SSS")
         .pattern(" O ")
@@ -673,7 +708,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .input('O', Items.RED_NETHER_BRICKS)
         .criterion(hasItem(Items.WARPED_SLAB), conditionsFromItem(Items.WARPED_SLAB))
         .criterion(hasItem(Items.RED_NETHER_BRICKS), conditionsFromItem(Items.RED_NETHER_BRICKS))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_WARPED)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.KITCHEN_COUNTER_CORNER_WARPED)));
 
     //Kitchen Sinks
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_SINK_ACACIA, 4)
@@ -806,6 +842,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.CAULDRON), conditionsFromItem(Items.CAULDRON))
         .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_SINK_WARPED)));
 
+    //Kitchen Stoves
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_STOVE, 1)
         .pattern(" I ")
         .pattern("ISI")
@@ -815,6 +852,66 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
         .criterion(hasItem(Items.SMOKER), conditionsFromItem(Items.SMOKER))
         .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_STOVE)));
+    ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_STOVE_CHARCOAL, 1)
+        .pattern(" C ")
+        .pattern("CSC")
+        .pattern(" C ")
+        .input('C', Items.CHARCOAL)
+        .input('S', Items.SMOKER)
+        .criterion(hasItem(Items.CHARCOAL), conditionsFromItem(Items.CHARCOAL))
+        .criterion(hasItem(Items.SMOKER), conditionsFromItem(Items.SMOKER))
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_STOVE_CHARCOAL)));
+    ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.KITCHEN_STOVE_QUARTZ, 1)
+        .pattern(" Q ")
+        .pattern("QSQ")
+        .pattern(" Q ")
+        .input('Q', Items.QUARTZ)
+        .input('S', Items.SMOKER)
+        .criterion(hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
+        .criterion(hasItem(Items.SMOKER), conditionsFromItem(Items.SMOKER))
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_STOVE_QUARTZ)));
+    ComplexRecipeJsonBuilder.create(ModRecipes.KITCHEN_VARIANT_SERIALIZER)
+        .offerTo(exporter, CottageKitchen.MOD_ID + ":kitchen_variant");
+
+    //Fridges
+    ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.FRIDGE, 1)
+        .pattern("QQQ")
+        .pattern("ICN")
+        .pattern("BCB")
+        .input('Q', Items.QUARTZ)
+        .input('I', Items.IRON_INGOT)
+        .input('N', Ingredient.ofItems(Items.IRON_NUGGET, Items.GOLD_NUGGET))
+        .input('C', Items.CHEST)
+        .input('B', Items.ICE)
+        .criterion(hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
+        .criterion(hasItem(Items.CHEST), conditionsFromItem(Items.CHEST))
+        .offerTo(FridgeRecipe.asFridgeRecipe(exporter), new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.FRIDGE)));
+    ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.FRIDGE_CHARCOAL, 1)
+        .pattern("QQQ")
+        .pattern("ICN")
+        .pattern("BCB")
+        .input('Q', Items.CHARCOAL)
+        .input('I', Items.IRON_INGOT)
+        .input('N', Ingredient.ofItems(Items.IRON_NUGGET, Items.GOLD_NUGGET))
+        .input('C', Items.CHEST)
+        .input('B', Items.ICE)
+        .criterion(hasItem(Items.CHARCOAL), conditionsFromItem(Items.CHARCOAL))
+        .criterion(hasItem(Items.CHEST), conditionsFromItem(Items.CHEST))
+        .offerTo(FridgeRecipe.asFridgeRecipe(exporter), new Identifier(CottageKitchen.MOD_ID,
+         getRecipeName(ModBlocks.FRIDGE_CHARCOAL)));
+    ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.FRIDGE_IRON, 1)
+        .pattern("III")
+        .pattern("ICN")
+        .pattern("BCB")
+        .input('I', Items.IRON_INGOT)
+        .input('N', Ingredient.ofItems(Items.IRON_NUGGET, Items.GOLD_NUGGET))
+        .input('C', Items.CHEST)
+        .input('B', Items.ICE)
+        .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+        .criterion(hasItem(Items.CHEST), conditionsFromItem(Items.CHEST))
+        .offerTo(FridgeRecipe.asFridgeRecipe(exporter), new Identifier(CottageKitchen.MOD_ID,
+         getRecipeName(ModBlocks.FRIDGE_IRON)));
 
     //Large Tiles
     ShapelessRecipeJsonBuilder.create(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LARGE_TILE_AMETHYST, 4)
@@ -961,36 +1058,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.QUARTZ_BLOCK), conditionsFromItem(Items.QUARTZ_BLOCK))
         .criterion(hasItem(Items.YELLOW_DYE), conditionsFromItem(Items.YELLOW_DYE))
         .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.LARGE_TILE_YELLOW)));
-
-    //Misc
-    ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.DRYING_HERBS, 1)
-        .pattern("PPP")
-        .pattern("SSS")
-        .pattern("CCC")
-        .input('P', anyPlank)
-        .input('S', Items.STRING)
-        .input('C', Items.SUGAR_CANE)
-        .criterion(hasItem(Items.STRING), conditionsFromItem(Items.STRING))
-        .criterion(hasItem(Items.SUGAR_CANE), conditionsFromItem(Items.SUGAR_CANE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.DRYING_HERBS)));
-    ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, ModBlocks.FRIDGE, 1)
-        .pattern(" I ")
-        .pattern("ICI")
-        .pattern(" I ")
-        .input('I', Items.IRON_INGOT)
-        .input('C', Items.CHEST)
-        .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-        .criterion(hasItem(Items.CHEST), conditionsFromItem(Items.CHEST))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.FRIDGE)));
-    ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.MORTAR_AND_PESTLE, 1)
-        .pattern(" G ")
-        .pattern("S S")
-        .pattern(" S ")
-        .input('G', Items.GLASS)
-        .input('S', Items.STONE)
-        .criterion(hasItem(Items.GLASS), conditionsFromItem(Items.GLASS))
-        .criterion(hasItem(Items.STONE), conditionsFromItem(Items.STONE))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.MORTAR_AND_PESTLE)));
 
     //Panels
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.PANEL_ACACIA_BLOCK, 4)
@@ -2161,7 +2228,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.QUARTZ_SLAB), conditionsFromItem(Items.QUARTZ_SLAB))
         .criterion(hasItem(Items.WARPED_FUNGUS), conditionsFromItem(Items.WARPED_FUNGUS))
         .criterion(hasItem(Items.RED_NETHER_BRICKS), conditionsFromItem(Items.RED_NETHER_BRICKS))
-        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.TILE_WARPED_NETHER_BRICK_RED)));
+        .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
+            getRecipeName(ModBlocks.TILE_WARPED_NETHER_BRICK_RED)));
     ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, ModBlocks.TILE_WHITE, 4)
         .pattern("1Q")
         .pattern("Q1")

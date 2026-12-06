@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "facing=north": { "model": "cottagekitchen:block/fridge" },
-    "facing=east": { "model": "cottagekitchen:block/fridge", "y": 90 },
-    "facing=south": { "model": "cottagekitchen:block/fridge", "y": 180 },
-    "facing=west": { "model": "cottagekitchen:block/fridge", "y": 270 }
-  }
-}

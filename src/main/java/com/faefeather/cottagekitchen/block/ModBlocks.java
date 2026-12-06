@@ -349,25 +349,25 @@ public class ModBlocks {
 
   //Kitchen Counters
   public static final Block KITCHEN_COUNTER_ACACIA = registerBlock("kitchen_counter_acacia",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.ACACIA_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.ACACIA_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_BIRCH = registerBlock("kitchen_counter_birch",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.BIRCH_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.BIRCH_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_CHERRY = registerBlock("kitchen_counter_cherry",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.CHERRY_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.CHERRY_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_CRIMSON = registerBlock("kitchen_counter_crimson",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.CRIMSON_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.CRIMSON_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_DARK_OAK = registerBlock("kitchen_counter_dark_oak",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.DARK_OAK_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.DARK_OAK_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_JUNGLE = registerBlock("kitchen_counter_jungle",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.JUNGLE_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.JUNGLE_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_MANGROVE = registerBlock("kitchen_counter_mangrove",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.MANGROVE_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.MANGROVE_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_OAK = registerBlock("kitchen_counter_oak",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.OAK_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.OAK_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_SPRUCE = registerBlock("kitchen_counter_spruce",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.SPRUCE_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.SPRUCE_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
   public static final Block KITCHEN_COUNTER_WARPED = registerBlock("kitchen_counter_warped",
-      new CounterBlock(FabricBlockSettings.copyOf(Blocks.WARPED_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
+      new CounterDrawerBlock(FabricBlockSettings.copyOf(Blocks.WARPED_PLANKS).strength(2f).nonOpaque().sounds(BlockSoundGroup.WOOD)));
 
   //Kitchen Corner Counters
   public static final Block KITCHEN_COUNTER_CORNER_ACACIA = registerBlock("kitchen_corner_counter_acacia",
@@ -626,16 +626,29 @@ public class ModBlocks {
   public static final Block TILE_YELLOW_ORANGE = registerBlock("tile_yellow_orange",
       new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
 
-  //Misc
+  //Stoves
   public static final Block KITCHEN_STOVE = registerBlock("kitchen_stove",
       new StoveBlock(FabricBlockSettings.copyOf(Blocks.FURNACE)
           .luminance(state -> state.get(StoveBlock.LIT) ? 13 : 0).nonOpaque()));
-  public static final Block DRYING_HERBS = registerBlock("drying_herbs",
-      new DryingHerbsBlock(FabricBlockSettings.create().nonOpaque().sounds(BlockSoundGroup.CROP)));
-  public static final Block MORTAR_AND_PESTLE = registerBlock("mortar_and_pestle",
-      new MortarPestleBlock(FabricBlockSettings.create().nonOpaque().strength(2f).sounds(BlockSoundGroup.STONE)));
+  public static final Block KITCHEN_STOVE_CHARCOAL = registerBlock("kitchen_stove_charcoal",
+      new StoveBlock(FabricBlockSettings.copyOf(Blocks.FURNACE)
+          .luminance(state -> state.get(StoveBlock.LIT) ? 13 : 0).nonOpaque()));
+  public static final Block KITCHEN_STOVE_QUARTZ = registerBlock("kitchen_stove_quartz",
+      new StoveBlock(FabricBlockSettings.copyOf(Blocks.FURNACE)
+          .luminance(state -> state.get(StoveBlock.LIT) ? 13 : 0).nonOpaque()));
+
+  public static final Block[] KITCHEN_STOVES = {KITCHEN_STOVE, KITCHEN_STOVE_CHARCOAL, KITCHEN_STOVE_QUARTZ};
+
+  //Fridges
   public static final Block FRIDGE = registerBlock("fridge",
       new FridgeBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
+  public static final Block FRIDGE_IRON = registerBlock("fridge_iron",
+      new FridgeBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
+  public static final Block FRIDGE_CHARCOAL = registerBlock("fridge_charcoal",
+      new FridgeBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
+
+
+  public static final Block[] FRIDGES = {FRIDGE, FRIDGE_IRON, FRIDGE_CHARCOAL};
 
   private static Block registerBlock(String name, Block block) {
     registerBlockItem(name, block);

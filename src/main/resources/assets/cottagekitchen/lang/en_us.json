@@ -12,123 +12,93 @@
   "block.cottagekitchen.fruity_wallpaper_orange": "Orange Wallpaper",
   "block.cottagekitchen.fruity_wallpaper_strawberry": "Strawberry Wallpaper",
   "block.cottagekitchen.mushroom_wallpaper": "Mushroom Wallpaper",
-
   "creativetab.cottagekitchen": "Cottage Kitchen Blocks",
   "creativetab.cottagekitchen.tiles": "Cottage Kitchen Tiles",
   "creativetab.cottagekitchen.boards_panels": "Cottage Kitchen Boards and Panels",
-
   "block.cottagekitchen.panel_acacia_block": "Acacia Panel",
   "block.cottagekitchen.panel_acacia_end": "Acacia Panel (End)",
   "block.cottagekitchen.panel_acacia_middle": "Acacia Panel (Middle)",
-
   "block.cottagekitchen.panel_bamboo_block": "Bamboo Panel",
   "block.cottagekitchen.panel_bamboo_end": "Bamboo Panel (End)",
   "block.cottagekitchen.panel_bamboo_middle": "Bamboo Panel (Middle)",
-
   "block.cottagekitchen.panel_birch_block": "Birch Panel",
   "block.cottagekitchen.panel_birch_end": "Birch Panel (End)",
   "block.cottagekitchen.panel_birch_middle": "Birch Panel (Middle)",
-
   "block.cottagekitchen.panel_black_block": "Black Panel",
   "block.cottagekitchen.panel_black_end": "Black Panel (End)",
   "block.cottagekitchen.panel_black_middle": "Black Panel (Middle)",
-
   "block.cottagekitchen.panel_blue_block": "Blue Panel",
   "block.cottagekitchen.panel_blue_end": "Blue Panel (End)",
   "block.cottagekitchen.panel_blue_middle": "Blue Panel (Middle)",
-
   "block.cottagekitchen.panel_brown_block": "Brown Panel",
   "block.cottagekitchen.panel_brown_end": "Brown Panel (End)",
   "block.cottagekitchen.panel_brown_middle": "Brown Panel (Middle)",
-
   "block.cottagekitchen.panel_cherry_block": "Cherry Panel",
   "block.cottagekitchen.panel_cherry_end": "Cherry Panel (End)",
   "block.cottagekitchen.panel_cherry_middle": "Cherry Panel (Middle)",
-
   "block.cottagekitchen.panel_crimson_block": "Crimson Panel",
   "block.cottagekitchen.panel_crimson_end": "Crimson Panel (End)",
   "block.cottagekitchen.panel_crimson_middle": "Crimson Panel (Middle)",
-
   "block.cottagekitchen.panel_cyan_block": "Cyan Panel",
   "block.cottagekitchen.panel_cyan_end": "Cyan Panel (End)",
   "block.cottagekitchen.panel_cyan_middle": "Cyan Panel (Middle)",
-
   "block.cottagekitchen.panel_dark_oak_block": "Dark Oak Panel",
   "block.cottagekitchen.panel_dark_oak_end": "Dark Oak Panel (End)",
   "block.cottagekitchen.panel_dark_oak_middle": "Dark Oak Panel (Middle)",
-
   "block.cottagekitchen.panel_gray_block": "Gray Panel",
   "block.cottagekitchen.panel_gray_end": "Gray Panel (End)",
   "block.cottagekitchen.panel_gray_middle": "Gray Panel (Middle)",
-
   "block.cottagekitchen.panel_green_block": "Green Panel",
   "block.cottagekitchen.panel_green_end": "Green Panel (End)",
   "block.cottagekitchen.panel_green_middle": "Green Panel (Middle)",
-
   "block.cottagekitchen.panel_jungle_block": "Jungle Panel",
   "block.cottagekitchen.panel_jungle_end": "Jungle Panel (End)",
   "block.cottagekitchen.panel_jungle_middle": "Jungle Panel (Middle)",
-
   "block.cottagekitchen.panel_light_blue_block": "Light Blue Panel",
   "block.cottagekitchen.panel_light_blue_end": "Light Blue Panel (End)",
   "block.cottagekitchen.panel_light_blue_middle": "Light Blue Panel (Middle)",
-
   "block.cottagekitchen.panel_light_gray_block": "Light Gray Panel",
   "block.cottagekitchen.panel_light_gray_end": "Light Gray Panel (End)",
   "block.cottagekitchen.panel_light_gray_middle": "Light Gray Panel (Middle)",
-
   "block.cottagekitchen.panel_lime_block": "Lime Panel",
   "block.cottagekitchen.panel_lime_end": "Lime Panel (End)",
   "block.cottagekitchen.panel_lime_middle": "Lime Panel (Middle)",
-
   "block.cottagekitchen.panel_magenta_block": "Magenta Panel",
   "block.cottagekitchen.panel_magenta_end": "Magenta Panel (End)",
   "block.cottagekitchen.panel_magenta_middle": "Magenta Panel (Middle)",
-
   "block.cottagekitchen.panel_mangrove_block": "Mangrove Panel",
   "block.cottagekitchen.panel_mangrove_end": "Mangrove Panel (End)",
   "block.cottagekitchen.panel_mangrove_middle": "Mangrove Panel (Middle)",
-
   "block.cottagekitchen.panel_mushroom_stem_block": "Mushroom Stem Panel",
   "block.cottagekitchen.panel_mushroom_stem_end": "Mushroom Stem Panel (End)",
   "block.cottagekitchen.panel_mushroom_stem_middle": "Mushroom Stem Panel (Middle)",
-
   "block.cottagekitchen.panel_oak_block": "Oak Panel",
   "block.cottagekitchen.panel_oak_end": "Oak Panel (End)",
   "block.cottagekitchen.panel_oak_middle": "Oak Panel (Middle)",
-
   "block.cottagekitchen.panel_orange_block": "Orange Panel",
   "block.cottagekitchen.panel_orange_end": "Orange Panel (End)",
   "block.cottagekitchen.panel_orange_middle": "Orange Panel (Middle)",
-
   "block.cottagekitchen.panel_pink_block": "Pink Panel",
   "block.cottagekitchen.panel_pink_end": "Pink Panel (End)",
   "block.cottagekitchen.panel_pink_middle": "Pink Panel (Middle)",
-
   "block.cottagekitchen.panel_purple_block": "Purple Panel",
   "block.cottagekitchen.panel_purple_end": "Purple Panel (End)",
   "block.cottagekitchen.panel_purple_middle": "Purple Panel (Middle)",
-
   "block.cottagekitchen.panel_red_block": "Red Panel",
   "block.cottagekitchen.panel_red_end": "Red Panel (End)",
   "block.cottagekitchen.panel_red_middle": "Red Panel (Middle)",
-
   "block.cottagekitchen.panel_spruce_block": "Spruce Panel",
   "block.cottagekitchen.panel_spruce_end": "Spruce Panel (End)",
   "block.cottagekitchen.panel_spruce_middle": "Spruce Panel (Middle)",
-
   "block.cottagekitchen.panel_warped_block": "Warped Panel",
   "block.cottagekitchen.panel_warped_end": "Warped Panel (End)",
   "block.cottagekitchen.panel_warped_middle": "Warped Panel (Middle)",
-
   "block.cottagekitchen.panel_white_block": "White Panel",
   "block.cottagekitchen.panel_white_end": "White Panel (End)",
   "block.cottagekitchen.panel_white_middle": "White Panel (Middle)",
-
   "block.cottagekitchen.panel_yellow_block": "Yellow Panel",
   "block.cottagekitchen.panel_yellow_end": "Yellow Panel (End)",
   "block.cottagekitchen.panel_yellow_middle": "Yellow Panel (Middle)",
-
   "block.cottagekitchen.boards_acacia": "Acacia Boards",
   "block.cottagekitchen.boards_bamboo": "Bamboo Boards",
   "block.cottagekitchen.boards_birch": "Birch Boards",
@@ -157,7 +127,6 @@
   "block.cottagekitchen.boards_warped": "Warped Boards",
   "block.cottagekitchen.boards_white": "White Boards",
   "block.cottagekitchen.boards_yellow": "Yellow Boards",
-
   "block.cottagekitchen.kitchen_counter_acacia": "Acacia Kitchen Counter",
   "block.cottagekitchen.kitchen_counter_birch": "Birch Kitchen Counter",
   "block.cottagekitchen.kitchen_counter_cherry": "Cherry Kitchen Counter",
@@ -168,7 +137,6 @@
   "block.cottagekitchen.kitchen_counter_oak": "Oak Kitchen Counter",
   "block.cottagekitchen.kitchen_counter_spruce": "Spruce Kitchen Counter",
   "block.cottagekitchen.kitchen_counter_warped": "Warped Kitchen Counter",
-
   "block.cottagekitchen.kitchen_corner_counter_acacia": "Acacia Kitchen Corner Counter",
   "block.cottagekitchen.kitchen_corner_counter_birch": "Birch Kitchen Corner Counter",
   "block.cottagekitchen.kitchen_corner_counter_cherry": "Cherry Kitchen Corner Counter",
@@ -179,7 +147,6 @@
   "block.cottagekitchen.kitchen_corner_counter_oak": "Oak Kitchen Corner Counter",
   "block.cottagekitchen.kitchen_corner_counter_spruce": "Spruce Kitchen Corner Counter",
   "block.cottagekitchen.kitchen_corner_counter_warped": "Warped Kitchen Corner Counter",
-
   "block.cottagekitchen.kitchen_cabinet": "Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_acacia": "Acacia Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_birch": "Birch Kitchen Cabinet",
@@ -191,7 +158,6 @@
   "block.cottagekitchen.kitchen_cabinet_oak": "Oak Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_spruce": "Spruce Kitchen Cabinet",
   "block.cottagekitchen.kitchen_cabinet_warped": "Warped Kitchen Cabinet",
-
   "block.cottagekitchen.kitchen_corner_cabinet_acacia": "Acacia Kitchen Corner Cabinet",
   "block.cottagekitchen.kitchen_corner_cabinet_birch": "Birch Kitchen Corner Cabinet",
   "block.cottagekitchen.kitchen_corner_cabinet_cherry": "Cherry Kitchen Corner Cabinet",
@@ -202,12 +168,14 @@
   "block.cottagekitchen.kitchen_corner_cabinet_oak": "Oak Kitchen Corner Cabinet",
   "block.cottagekitchen.kitchen_corner_cabinet_spruce": "Spruce Kitchen Corner Cabinet",
   "block.cottagekitchen.kitchen_corner_cabinet_warped": "Warped Kitchen Corner Cabinet",
-
   "block.cottagekitchen.kitchen_stove": "Kitchen Stove",
+  "block.cottagekitchen.kitchen_stove_charcoal": "Charcoal Kitchen Stove",
+  "block.cottagekitchen.kitchen_stove_quartz": "Quartz Kitchen Stove",
   "block.cottagekitchen.fridge": "Fridge",
+  "block.cottagekitchen.fridge_charcoal": "Charcoal Fridge",
+  "block.cottagekitchen.fridge_quartz": "Quartz Fridge",
   "block.cottagekitchen.drying_herbs": "Drying Herbs",
   "block.cottagekitchen.mortar_and_pestle": "Mortar and Pestle",
-
   "block.cottagekitchen.kitchen_sink_acacia": "Acacia Kitchen Sink",
   "block.cottagekitchen.kitchen_sink_birch": "Birch Kitchen Sink",
   "block.cottagekitchen.kitchen_sink_cherry": "Cherry Kitchen Sink",
@@ -218,7 +186,6 @@
   "block.cottagekitchen.kitchen_sink_oak": "Oak Kitchen Sink",
   "block.cottagekitchen.kitchen_sink_spruce": "Spruce Kitchen Sink",
   "block.cottagekitchen.kitchen_sink_warped": "Warped Kitchen Sink",
-
   "block.cottagekitchen.large_tile_amethyst": "Large Amethyst Tile",
   "block.cottagekitchen.large_tile_black": "Large Black Tile",
   "block.cottagekitchen.large_tile_blue": "Large Blue Tile",
@@ -243,7 +210,6 @@
   "block.cottagekitchen.large_tile_warped": "Large Warped Tile",
   "block.cottagekitchen.large_tile_white": "Large White Tile",
   "block.cottagekitchen.large_tile_yellow": "Large Yellow Tile",
-
   "block.cottagekitchen.plaster_black": "Black Plaster",
   "block.cottagekitchen.plaster_blue": "Blue Plaster",
   "block.cottagekitchen.plaster_brown": "Brown Plaster",
@@ -260,7 +226,6 @@
   "block.cottagekitchen.plaster_red": "Red Plaster",
   "block.cottagekitchen.plaster_white": "White Plaster",
   "block.cottagekitchen.plaster_yellow": "Yellow Plaster",
-
   "block.cottagekitchen.tile_amethyst": "Amethyst Tile",
   "block.cottagekitchen.tile_amethyst_diamond": "Amethyst and Diamond Tile",
   "block.cottagekitchen.tile_amethyst_gold": "Amethyst and Gold Tile",
@@ -322,15 +287,11 @@
   "block.cottagekitchen.tile_white_yellow": "White and Yellow Tile",
   "block.cottagekitchen.tile_yellow": "Yellow Tile",
   "block.cottagekitchen.tile_yellow_orange": "Yellow and Orange Tile",
-
-
   "block.cottagekitchen.overgrown_cobblestone": "Overgrown Cobblestone",
   "block.cottagekitchen.overgrown_cobblestone_blue_flower": "Blue Flowery Overgrown Cobblestone",
   "block.cottagekitchen.overgrown_cobblestone_pink_flower": "Pink Flowery Overgrown Cobblestone",
   "block.cottagekitchen.overgrown_cobblestone_purple_flower": "Purple Flowery Overgrown Cobblestone",
   "block.cottagekitchen.overgrown_cobblestone_yellow_flower": "Yellow Flowery Overgrown Cobblestone",
-
-
   "item.cottagekitchen.cottage_kitchen": "Cottage Kitchen",
   "item.cottagekitchen.cottage_kitchen.desc": "Tyton337 - Cottage Kitchen",
   "item.cottagekitchen.peace": "Peace",
@@ -345,9 +306,10 @@
   "item.cottagekitchen.the_journey_home.desc": "Tyton337 - The Journey Home",
   "item.cottagekitchen.vellichor": "Vellichor",
   "item.cottagekitchen.vellichor.desc": "Tyton337 - Vellichor",
-
   "painting.cottagekitchen.amethyst_skies.title": "Amethyst Skies",
   "painting.cottagekitchen.amethyst_skies.author": "Tyton337",
+  "painting.cottagekitchen.best_of_friends.title": "Best of Friends",
+  "painting.cottagekitchen.best_of_friends.author": "KJShroomish",
   "painting.cottagekitchen.billy_goat_overlook.title": "Billy Goat Overlook",
   "painting.cottagekitchen.billy_goat_overlook.author": "Tyton337",
   "painting.cottagekitchen.caramel_hills.title": "Caramel Hills",
@@ -374,9 +336,6 @@
   "painting.cottagekitchen.trans_mountain.author": "Tyton337",
   "painting.cottagekitchen.warriors_rest.title": "Warrior's Rest",
   "painting.cottagekitchen.warriors_rest.author": "Tyton337",
-
-  "painting.cottagekitchen.viegos_inferno.title": "Viego's Inferno",
-  "painting.cottagekitchen.viegos_inferno.author": "kjshroomish",
   "painting.cottagekitchen.wither_cats.title": "Wither Cats",
   "painting.cottagekitchen.wither_cats.author": "kjshroomish"
 }

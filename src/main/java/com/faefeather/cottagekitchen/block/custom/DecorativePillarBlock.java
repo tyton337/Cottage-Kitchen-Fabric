@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class DecorativePillarBlock extends Block {
   public static final DirectionProperty FACING = Properties.FACING;
+
   public DecorativePillarBlock(Settings settings) {
     super(settings);
     setDefaultState(this.getDefaultState().with(FACING, Direction.NORTH));
