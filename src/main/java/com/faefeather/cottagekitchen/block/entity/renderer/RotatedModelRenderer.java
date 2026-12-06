@@ -13,6 +13,8 @@ import net.minecraft.world.BlockRenderView;
 
 
 public final class RotatedModelRenderer {
+  private static final Direction[] DIRECTIONS = Direction.values();
+
   private RotatedModelRenderer() {
   }
 
@@ -24,8 +26,8 @@ public final class RotatedModelRenderer {
     MatrixStack.Entry entry = matrices.peek();
     Random random = Random.create(seed);
 
-    for (int i = 0; i <= Direction.values().length; i++) {
-      Direction side = i < Direction.values().length ? Direction.values()[i] : null;
+    for (int i = 0; i <= DIRECTIONS.length; i++) {
+      Direction side = i < DIRECTIONS.length ? DIRECTIONS[i] : null;
       random.setSeed(seed);
       for (BakedQuad quad : model.getQuads(state, side, random)) {
         float brightness = world.getBrightness(rotate(quad.getFace(), turns), quad.hasShade());

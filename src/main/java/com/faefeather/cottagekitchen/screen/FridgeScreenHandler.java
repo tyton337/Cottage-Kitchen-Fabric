@@ -1,14 +1,15 @@
 package com.faefeather.cottagekitchen.screen;
 
 import com.faefeather.cottagekitchen.block.entity.FridgeBlockEntity;
-import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
+import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
+import org.jetbrains.annotations.Nullable;
 
 public class FridgeScreenHandler extends ScreenHandler {
   private static final int ROWS = 6;
@@ -17,18 +18,21 @@ public class FridgeScreenHandler extends ScreenHandler {
   private static final int HOTBAR_Y = 161 + (ROWS - 4) * 18;
 
   private final Inventory inventory;
+  @Nullable
   public final FridgeBlockEntity blockEntity;
 
   public FridgeScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
-    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()));
+    this(syncId, inventory,
+        inventory.player.getWorld().getBlockEntity(buf.readBlockPos()) instanceof FridgeBlockEntity be ? be : null);
   }
 
-  public FridgeScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity) {
+  // blockEntity may be null on the client if it hasn't loaded yet; slots then show an empty placeholder.
+  public FridgeScreenHandler(int syncId, PlayerInventory playerInventory, @Nullable FridgeBlockEntity blockEntity) {
     super(ModScreenHandlers.FRIDGE_SCREEN_HANDLER, syncId);
-    checkSize((Inventory) blockEntity, ROWS * COLUMNS);
-    this.inventory = ((Inventory) blockEntity);
+    this.blockEntity = blockEntity;
+    this.inventory = blockEntity != null ? blockEntity : new SimpleInventory(ROWS * COLUMNS);
+    checkSize(inventory, ROWS * COLUMNS);
     inventory.onOpen(playerInventory.player);
-    this.blockEntity = ((FridgeBlockEntity) blockEntity);
 
     for (int row = 0; row < ROWS; row++) {
       for (int col = 0; col < COLUMNS; col++) {

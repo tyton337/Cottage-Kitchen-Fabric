@@ -1,29 +1,33 @@
 package com.faefeather.cottagekitchen.screen;
 
 import com.faefeather.cottagekitchen.block.entity.CounterBlockEntity;
-import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
+import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
+import org.jetbrains.annotations.Nullable;
 
 public class CounterScreenHandler extends ScreenHandler {
   private final Inventory inventory;
+  @Nullable
   public final CounterBlockEntity blockEntity;
 
   public CounterScreenHandler(int syncId, PlayerInventory inventory, PacketByteBuf buf) {
-    this(syncId, inventory, inventory.player.getWorld().getBlockEntity(buf.readBlockPos()));
+    this(syncId, inventory,
+        inventory.player.getWorld().getBlockEntity(buf.readBlockPos()) instanceof CounterBlockEntity be ? be : null);
   }
 
-  public CounterScreenHandler(int syncId, PlayerInventory playerInventory, BlockEntity blockEntity) {
+  // blockEntity may be null on the client if it hasn't loaded yet; slots then show an empty placeholder.
+  public CounterScreenHandler(int syncId, PlayerInventory playerInventory, @Nullable CounterBlockEntity blockEntity) {
     super(ModScreenHandlers.COUNTER_SCREEN_HANDLER, syncId);
-    checkSize((Inventory) blockEntity, 15);
-    this.inventory = ((Inventory) blockEntity);
+    this.blockEntity = blockEntity;
+    this.inventory = blockEntity != null ? blockEntity : new SimpleInventory(CounterBlockEntity.SIZE);
+    checkSize(inventory, CounterBlockEntity.SIZE);
     inventory.onOpen(playerInventory.player);
-    this.blockEntity = ((CounterBlockEntity) blockEntity);
 
     for (int row = 0; row < 3; row++) {
       for (int col = 0; col < 5; col++) {

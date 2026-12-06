@@ -78,6 +78,7 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
 
   private final ItemRenderer itemRenderer;
   private final BlockRenderManager blockRenderManager;
+  private final Random random = Random.create();
 
   public CabinetBlockEntityRenderer(BlockEntityRendererFactory.Context ctx) {
     this.itemRenderer = ctx.getItemRenderer();
@@ -146,7 +147,7 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0f - facing.asRotation()));
     matrices.translate(-0.5, 0.0, -0.5);
 
-    if (Registries.BLOCK.getId(state.getBlock()).getPath().startsWith(CORNER_PREFIX)) {
+    if (state.getBlock() instanceof CabinetCornerBlock) {
       drawCornerDoor(models.getModel(ids[1]), progress, world, state, pos, matrices, consumer, seed);
     } else {
       drawDoor(models.getModel(ids[0]), LEFT_HINGE_X, OPEN_DEGREES * progress, world, state, pos, matrices, consumer,
@@ -169,7 +170,7 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     matrices.translate(-CORNER_PIVOT_X, 0.0, -CORNER_PIVOT_Z);
     matrices.translate(CORNER_SHIFT_X, 0.0, CORNER_SHIFT_Z);
     blockRenderManager.getModelRenderer().render(world, model, state, pos, matrices, consumer, false,
-        Random.create(seed), seed, OverlayTexture.DEFAULT_UV);
+        random, seed, OverlayTexture.DEFAULT_UV);
     matrices.pop();
   }
 
@@ -180,7 +181,7 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(degrees));
     matrices.translate(-hingeX, 0.0, -HINGE_Z);
     blockRenderManager.getModelRenderer().render(world, model, state, pos, matrices, consumer, false,
-        Random.create(seed), seed, OverlayTexture.DEFAULT_UV);
+        random, seed, OverlayTexture.DEFAULT_UV);
     matrices.pop();
   }
 

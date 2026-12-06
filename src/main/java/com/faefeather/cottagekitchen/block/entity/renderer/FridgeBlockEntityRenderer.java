@@ -3,6 +3,7 @@ package com.faefeather.cottagekitchen.block.entity.renderer;
 import com.faefeather.cottagekitchen.block.custom.FridgeBlock;
 import com.faefeather.cottagekitchen.block.entity.FridgeBlockEntity;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.OverlayTexture;
@@ -22,13 +23,18 @@ import net.minecraft.util.math.RotationAxis;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 public class FridgeBlockEntityRenderer implements BlockEntityRenderer<FridgeBlockEntity> {
   private static final float HINGE_X = 0.5f / 16.0f;
   private static final float HINGE_Z = 1.2f / 16.0f;
   private static final float OPEN_DEGREES = 20.0f;
+
+  // Door model ids per fridge block, indexed by Handle ordinal.
+  private static final Map<Block, Identifier[]> DOOR_MODELS = new HashMap<>();
 
   public FridgeBlockEntityRenderer(BlockEntityRendererFactory.Context ctx) {
   }
@@ -65,9 +71,15 @@ public class FridgeBlockEntityRenderer implements BlockEntityRenderer<FridgeBloc
 
     Direction facing = state.get(FridgeBlock.FACING);
     BlockPos pos = entity.getPos();
-    Identifier blockId = Registries.BLOCK.getId(state.getBlock());
+    Identifier[] ids = DOOR_MODELS.computeIfAbsent(state.getBlock(), block -> {
+      Identifier blockId = Registries.BLOCK.getId(block);
+      FridgeBlock.Handle[] handles = FridgeBlock.Handle.values();
+      Identifier[] result = new Identifier[handles.length];
+      for (FridgeBlock.Handle handle : handles) result[handle.ordinal()] = doorModelId(blockId, handle);
+      return result;
+    });
     BakedModel model = MinecraftClient.getInstance().getBakedModelManager()
-        .getModel(doorModelId(blockId, state.get(FridgeBlock.HANDLE)));
+        .getModel(ids[state.get(FridgeBlock.HANDLE).ordinal()]);
 
     float progress = entity.getDoorProgress(world.getTime() + (double) tickDelta, state.get(Properties.OPEN));
     VertexConsumer consumer = vertexConsumers.getBuffer(RenderLayers.getBlockLayer(state));

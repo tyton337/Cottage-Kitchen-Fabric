@@ -4,6 +4,7 @@ import com.faefeather.cottagekitchen.block.custom.CounterBlock;
 import com.faefeather.cottagekitchen.block.custom.CounterDrawerBlock;
 import com.faefeather.cottagekitchen.block.entity.CounterBlockEntity;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.OverlayTexture;
@@ -23,11 +24,15 @@ import net.minecraft.util.math.RotationAxis;
 import net.minecraft.world.World;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 public class CounterBlockEntityRenderer implements BlockEntityRenderer<CounterBlockEntity> {
   private static final float DRAWER_TRAVEL = 6.0f / 16.0f;
+
+  private static final Map<Block, Identifier> DRAWER_MODELS = new HashMap<>();
 
   public CounterBlockEntityRenderer(BlockEntityRendererFactory.Context ctx) {
   }
@@ -60,7 +65,7 @@ public class CounterBlockEntityRenderer implements BlockEntityRenderer<CounterBl
     Direction facing = state.get(CounterBlock.FACING);
     BlockPos pos = entity.getPos();
     BakedModel model = MinecraftClient.getInstance().getBakedModelManager()
-        .getModel(drawerModelId(Registries.BLOCK.getId(state.getBlock())));
+        .getModel(DRAWER_MODELS.computeIfAbsent(state.getBlock(), b -> drawerModelId(Registries.BLOCK.getId(b))));
 
     float progress = entity.getDrawerProgress(world.getTime() + (double) tickDelta, state.get(Properties.OPEN));
     VertexConsumer consumer = vertexConsumers.getBuffer(RenderLayers.getBlockLayer(state));

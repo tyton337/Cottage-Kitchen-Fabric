@@ -17,6 +17,7 @@ import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.recipe.AbstractCookingRecipe;
@@ -47,8 +48,11 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
   public static final int FUEL_SLOT = 4;
   public static final int OUTPUT_OFFSET = 5;
   private static final int COOK_TIME_MULTIPLIER = 2;
+  private static final int[] ALL_SLOTS = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 
   private final int[] progress = new int[LANES];
+  // Last item seen in each input lane, so progress resets when a different item is swapped in.
+  private final Item[] lastInput = new Item[LANES];
   private final int[] maxProgress = {400, 400, 400, 400};
   private int burnTime = 0;
   private int fuelTime = 0;
@@ -123,6 +127,14 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
     for (int i = 0; i < LANES; i++) {
       results[i] = ItemStack.EMPTY;
       ItemStack input = be.inventory.get(i);
+      if (!input.isEmpty()) {
+        Item item = input.getItem();
+        if (be.lastInput[i] != null && be.lastInput[i] != item && be.progress[i] > 0) {
+          be.progress[i] = 0;
+          dirty = true;
+        }
+        be.lastInput[i] = item;
+      }
       if (input.isEmpty() || !input.isFood()) continue;
 
       be.recipeInput.setStack(0, input);
@@ -219,14 +231,21 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
 
   @Override
   public boolean isValid(int slot, ItemStack stack) {
-    if (slot < LANES) return stack.isFood();
+    if (slot < LANES) return stack.isFood() && isCookable(stack);
     if (slot == FUEL_SLOT) return getFuelTime(stack) > 0;
     return false;
   }
 
+  private boolean isCookable(ItemStack stack) {
+    if (world == null) return true;
+    return world.getRecipeManager()
+        .getFirstMatch(RecipeType.SMELTING, new SimpleInventory(stack), world)
+        .isPresent();
+  }
+
   @Override
   public int[] getAvailableSlots(Direction side) {
-    return new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8};
+    return ALL_SLOTS;
   }
 
   @Override
@@ -236,7 +255,8 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
 
   @Override
   public boolean canExtract(int slot, ItemStack stack, Direction side) {
-    return slot >= OUTPUT_OFFSET;
+    // Also let automation pull empty buckets (lava bucket remainder) out of the fuel slot.
+    return slot >= OUTPUT_OFFSET || (slot == FUEL_SLOT && stack.isOf(Items.BUCKET));
   }
 
   @Override

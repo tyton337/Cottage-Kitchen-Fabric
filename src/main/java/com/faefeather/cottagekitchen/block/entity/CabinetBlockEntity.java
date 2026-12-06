@@ -162,6 +162,21 @@ public class CabinetBlockEntity extends BlockEntity implements ExtendedScreenHan
     }
   }
 
+  // ImplementedInventory's removeStack(int) and clear() don't call markDirty(); the cabinet renders its
+  // contents client-side, so it must sync on every change.
+  @Override
+  public ItemStack removeStack(int slot) {
+    ItemStack result = ImplementedInventory.super.removeStack(slot);
+    if (!result.isEmpty()) markDirty();
+    return result;
+  }
+
+  @Override
+  public void clear() {
+    ImplementedInventory.super.clear();
+    markDirty();
+  }
+
   @Override
   protected void writeNbt(NbtCompound nbt) {
     super.writeNbt(nbt);
