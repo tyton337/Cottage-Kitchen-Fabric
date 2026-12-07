@@ -1,8 +1,0 @@
-{
-  "comparator_output": 15,
-  "description": {
-    "translate": "item.cottagekitchen.the_journey_home_music_disc.desc"
-  },
-  "length_in_seconds": 144.0,
-  "sound_event": "cottagekitchen:the_journey_home"
-}

@@ -1,8 +1,0 @@
-{
-  "comparator_output": 15,
-  "description": {
-    "translate": "item.cottagekitchen.sunday_music_disc.desc"
-  },
-  "length_in_seconds": 37.0,
-  "sound_event": "cottagekitchen:sunday"
-}

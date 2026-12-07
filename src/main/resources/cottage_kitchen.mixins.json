@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.fae_feather.cottage_kitchen.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CottageKitchenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

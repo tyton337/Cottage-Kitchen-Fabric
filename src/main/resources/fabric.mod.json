@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "cottagekitchen",
+  "id": "cottage_kitchen",
   "version": "${version}",
   "name": "Cottage Kitchen",
-  "description": "Cottage Kitchen Decorations",
+  "description": "This mod adds storage, utility, and decorations to help you create a cozy kitchen",
   "authors": [
     "Tyton337",
     "KJShroomish"
@@ -13,21 +13,21 @@
     "sources": "https://github.com/FabricMC/fabric-example-mod"
   },
   "license": "MIT",
-  "icon": "assets/cottagekitchen/icon.png",
+  "icon": "assets/cottage_kitchen/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.faefeather.cottagekitchen.CottageKitchen"
+      "com.fae_feather.cottage_kitchen.CottageKitchen"
     ],
     "client": [
-      "com.faefeather.cottagekitchen.CottageKitchenClient"
+      "com.fae_feather.cottage_kitchen.CottageKitchenClient"
     ],
     "fabric-datagen": [
-      "com.faefeather.cottagekitchen.CottageKitchenDataGenerator"
+      "com.fae_feather.cottage_kitchen.CottageKitchenDataGenerator"
     ]
   },
   "mixins": [
-    "cottagekitchen.mixins.json"
+    "cottage_kitchen.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.17.3",
