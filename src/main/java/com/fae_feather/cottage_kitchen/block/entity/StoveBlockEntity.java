@@ -236,9 +236,6 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
     return false;
   }
 
-  // Server-side cache of "does this item have a smelting recipe". Hoppers call isValid every tick while
-  // they are blocked, so an uncached lookup would scan every smelting recipe repeatedly. The cache is
-  // tied to the RecipeManager instance, which is replaced on /reload and on world load.
   private static final Object2BooleanOpenHashMap<Item> COOKABLE_CACHE = new Object2BooleanOpenHashMap<>();
   private static final SimpleInventory COOKABLE_PROBE = new SimpleInventory(1);
   @Nullable

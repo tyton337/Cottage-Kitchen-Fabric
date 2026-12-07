@@ -154,9 +154,6 @@ public class CabinetBlockEntity extends BlockEntity implements ExtendedScreenHan
     return Inventory.canPlayerUse(this, player);
   }
 
-  // Clients need the inventory to render shelf items, but sending an update packet on every slot change
-  // floods the network during hopper transfers and shift-clicks. Changes are batched instead: the first
-  // change schedules a block tick, and the tick sends a single update with the final contents.
   private boolean syncPending = false;
 
   @Override
