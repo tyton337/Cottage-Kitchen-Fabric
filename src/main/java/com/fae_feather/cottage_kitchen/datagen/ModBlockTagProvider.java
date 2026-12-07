@@ -25,7 +25,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
       String path = id.getPath();
 
       if (path.startsWith("tile_") || path.startsWith("large_tile_")
-          || path.startsWith("fridge") || path.startsWith("kitchen_stove") || path.equals("mortar_and_pestle")) {
+          || path.startsWith("fridge") || path.startsWith("range_hood") || path.startsWith("kitchen_stove") || path.equals("mortar_and_pestle")) {
         getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE).add(block);
       } else if (path.startsWith("kitchen_")) {
         getOrCreateTagBuilder(BlockTags.AXE_MINEABLE).add(block);

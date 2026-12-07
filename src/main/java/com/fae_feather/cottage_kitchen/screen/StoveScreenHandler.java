@@ -28,7 +28,6 @@ public class StoveScreenHandler extends ScreenHandler {
         new ArrayPropertyDelegate(10));
   }
 
-  // blockEntity may be null on the client if it hasn't loaded yet; slots then show an empty placeholder.
   public StoveScreenHandler(int syncId, PlayerInventory playerInventory,
                             @Nullable StoveBlockEntity blockEntity, PropertyDelegate delegate) {
     super(ModScreenHandlers.STOVE_SCREEN_HANDLER, syncId);

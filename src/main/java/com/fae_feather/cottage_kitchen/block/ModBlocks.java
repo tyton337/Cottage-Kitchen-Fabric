@@ -382,7 +382,6 @@ public class ModBlocks {
       new StoveBlock(FabricBlockSettings.copyOf(Blocks.FURNACE)
           .luminance(state -> state.get(StoveBlock.LIT) ? 13 : 0).nonOpaque()));
 
-  // Rows are stove bodies (iron, charcoal, quartz); columns are trims (gold, amethyst, diamond, emerald, lapis, redstone).
   public static final Block[][] KITCHEN_STOVES_BY_BODY = {
       {KITCHEN_STOVE_IRON, KITCHEN_STOVE_IRON_AMETHYST, KITCHEN_STOVE_IRON_DIAMOND, KITCHEN_STOVE_IRON_EMERALD, KITCHEN_STOVE_IRON_LAPIS, KITCHEN_STOVE_IRON_REDSTONE},
       {KITCHEN_STOVE_CHARCOAL, KITCHEN_STOVE_CHARCOAL_AMETHYST, KITCHEN_STOVE_CHARCOAL_DIAMOND, KITCHEN_STOVE_CHARCOAL_EMERALD, KITCHEN_STOVE_CHARCOAL_LAPIS, KITCHEN_STOVE_CHARCOAL_REDSTONE},
@@ -404,13 +403,22 @@ public class ModBlocks {
   public static final Block FRIDGE_CHARCOAL_GOLD_HANDLE = registerBlock("fridge_charcoal_gold_handle",
       new FridgeBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
 
-  // Rows are fridge bodies (quartz, iron, charcoal); columns are handles (iron, gold).
   public static final Block[][] FRIDGES_BY_BODY = {
       {FRIDGE_QUARTZ, FRIDGE_QUARTZ_GOLD_HANDLE},
       {FRIDGE_IRON, FRIDGE_IRON_GOLD_HANDLE},
       {FRIDGE_CHARCOAL, FRIDGE_CHARCOAL_GOLD_HANDLE}};
   public static final Block[] FRIDGES = java.util.Arrays.stream(FRIDGES_BY_BODY)
       .flatMap(java.util.Arrays::stream).toArray(Block[]::new);
+
+  //Range Hoods
+  public static final Block RANGE_HOOD_QUARTZ = registerBlock("range_hood_quartz",
+      new RangeHoodBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
+  public static final Block RANGE_HOOD_IRON = registerBlock("range_hood_iron",
+      new RangeHoodBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
+  public static final Block RANGE_HOOD_CHARCOAL = registerBlock("range_hood_charcoal",
+      new RangeHoodBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
+
+  public static final Block[] RANGE_HOODS = {RANGE_HOOD_QUARTZ, RANGE_HOOD_IRON, RANGE_HOOD_CHARCOAL};
 
   private static Block registerBlock(String name, Block block) {
     registerBlockItem(name, block);

@@ -153,9 +153,6 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     matrices.pop();
   }
 
-  // Doors are lit with RotatedModelRenderer rather than the vanilla smooth-lighting renderer: the vanilla one picks
-  // which neighbour to sample light from using the model's unrotated face directions, so once the door is rotated
-  // (and, for corner cabinets, shifted) it can sample a solid block behind the cabinet and render black.
   private void drawCornerDoor(BakedModel model, float progress, World world, BlockState state, BlockPos pos,
                               Direction facing, MatrixStack matrices, VertexConsumer consumer) {
     matrices.push();

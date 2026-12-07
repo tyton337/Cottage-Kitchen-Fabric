@@ -21,7 +21,6 @@ public class CounterScreenHandler extends ScreenHandler {
         inventory.player.getWorld().getBlockEntity(buf.readBlockPos()) instanceof CounterBlockEntity be ? be : null);
   }
 
-  // blockEntity may be null on the client if it hasn't loaded yet; slots then show an empty placeholder.
   public CounterScreenHandler(int syncId, PlayerInventory playerInventory, @Nullable CounterBlockEntity blockEntity) {
     super(ModScreenHandlers.COUNTER_SCREEN_HANDLER, syncId);
     this.blockEntity = blockEntity;

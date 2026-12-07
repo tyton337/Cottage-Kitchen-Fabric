@@ -33,7 +33,6 @@ public class FridgeBlockStates {
   private static final Model ITEM_MODEL = template("fridge_item_template", BODY, DOOR, BACK, SHELF, HANDLE,
       TextureKey.PARTICLE);
 
-  // The upper half has no geometry of its own; this model only supplies its break particle.
   private static final Model TOP_MODEL = new Model(Optional.empty(), Optional.of("_top"), TextureKey.PARTICLE);
 
   private static final String[] BODIES = {"quartz", "iron", "charcoal"};

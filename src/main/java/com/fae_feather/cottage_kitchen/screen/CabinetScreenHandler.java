@@ -21,7 +21,6 @@ public class CabinetScreenHandler extends ScreenHandler {
         inventory.player.getWorld().getBlockEntity(buf.readBlockPos()) instanceof CabinetBlockEntity be ? be : null);
   }
 
-  // blockEntity may be null on the client if it hasn't loaded yet; slots then show an empty placeholder.
   public CabinetScreenHandler(int syncId, PlayerInventory playerInventory, @Nullable CabinetBlockEntity blockEntity) {
     super(ModScreenHandlers.CABINET_SCREEN_HANDLER, syncId);
     this.blockEntity = blockEntity;

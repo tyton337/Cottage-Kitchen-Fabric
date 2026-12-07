@@ -2,6 +2,7 @@ package com.fae_feather.cottage_kitchen.block.entity;
 
 import com.fae_feather.cottage_kitchen.block.custom.StoveBlock;
 import com.fae_feather.cottage_kitchen.screen.StoveScreenHandler;
+import it.unimi.dsi.fastutil.objects.Object2BooleanOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
@@ -51,7 +52,6 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
   private static final int[] ALL_SLOTS = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 
   private final int[] progress = new int[LANES];
-  // Last item seen in each input lane, so progress resets when a different item is swapped in.
   private final Item[] lastInput = new Item[LANES];
   private final int[] maxProgress = {400, 400, 400, 400};
   private int burnTime = 0;
@@ -236,11 +236,33 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
     return false;
   }
 
+  // Server-side cache of "does this item have a smelting recipe". Hoppers call isValid every tick while
+  // they are blocked, so an uncached lookup would scan every smelting recipe repeatedly. The cache is
+  // tied to the RecipeManager instance, which is replaced on /reload and on world load.
+  private static final Object2BooleanOpenHashMap<Item> COOKABLE_CACHE = new Object2BooleanOpenHashMap<>();
+  private static final SimpleInventory COOKABLE_PROBE = new SimpleInventory(1);
+  @Nullable
+  private static RecipeManager cookableCacheOwner;
+
   private boolean isCookable(ItemStack stack) {
     if (world == null) return true;
-    return world.getRecipeManager()
-        .getFirstMatch(RecipeType.SMELTING, new SimpleInventory(stack), world)
-        .isPresent();
+    RecipeManager recipes = world.getRecipeManager();
+    if (world.isClient) {
+      return recipes.getFirstMatch(RecipeType.SMELTING, new SimpleInventory(stack), world).isPresent();
+    }
+
+    if (cookableCacheOwner != recipes) {
+      COOKABLE_CACHE.clear();
+      cookableCacheOwner = recipes;
+    }
+    Item item = stack.getItem();
+    if (COOKABLE_CACHE.containsKey(item)) return COOKABLE_CACHE.getBoolean(item);
+
+    COOKABLE_PROBE.setStack(0, stack);
+    boolean cookable = recipes.getFirstMatch(RecipeType.SMELTING, COOKABLE_PROBE, world).isPresent();
+    COOKABLE_PROBE.setStack(0, ItemStack.EMPTY);
+    COOKABLE_CACHE.put(item, cookable);
+    return cookable;
   }
 
   @Override
@@ -255,7 +277,6 @@ public class StoveBlockEntity extends BlockEntity implements ExtendedScreenHandl
 
   @Override
   public boolean canExtract(int slot, ItemStack stack, Direction side) {
-    // Also let automation pull empty buckets (lava bucket remainder) out of the fuel slot.
     return slot >= OUTPUT_OFFSET || (slot == FUEL_SLOT && stack.isOf(Items.BUCKET));
   }
 

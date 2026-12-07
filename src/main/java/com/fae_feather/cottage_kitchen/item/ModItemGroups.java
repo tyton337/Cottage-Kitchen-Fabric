@@ -20,26 +20,19 @@ import java.util.function.Predicate;
 
 
 public class ModItemGroups {
-  public static final ItemGroup TILES_GROUP = register("cottage_kitchen.tiles",
-      "creativetab.cottage_kitchen.tiles", ModBlocks.TILE_WARPED_NETHER_BRICK_RED,
-      ModItemGroups::isTile, false);
-
   public static final ItemGroup COTTAGE_KITCHEN_GROUP = register("cottage_kitchen",
-      "creativetab.cottage_kitchen", ModBlocks.KITCHEN_STOVE_IRON,
-      path -> !isTile(path), true);
+      "creativetab.cottage_kitchen", ModItems.TAB_ICON,
+      path -> true, true);
 
-  private static boolean isTile(String path) {
-    return path.startsWith("tile_") || path.startsWith("large_tile_");
-  }
-
-  // Blocks are grouped by category in this order; anything else goes last.
   private static final String[][] CATEGORY_ORDER = {
-      {"wallpaper"},
       {"kitchen_cabinet", "kitchen_corner_cabinet"},
       {"kitchen_counter", "kitchen_corner_counter"},
       {"kitchen_sink"},
       {"kitchen_stove"},
-      {"fridge"}
+      {"fridge"},
+      {"range_hood"},
+      {"wallpaper"},
+      {"tile_", "large_tile_"}
   };
 
   private static int category(String path) {
@@ -51,14 +44,14 @@ public class ModItemGroups {
     return CATEGORY_ORDER.length;
   }
 
-  // Within a category blocks sort by id, except stoves and fridges, which stay in KITCHEN_STOVES / FRIDGES
-  // order (every trim or handle of one body before moving on to the next body).
   private static String sortKey(Block block) {
     String path = Registries.BLOCK.getId(block).getPath();
     int stove = Arrays.asList(ModBlocks.KITCHEN_STOVES).indexOf(block);
     if (stove >= 0) return String.format("kitchen_stove#%02d", stove);
     int fridge = Arrays.asList(ModBlocks.FRIDGES).indexOf(block);
     if (fridge >= 0) return String.format("fridge#%02d", fridge);
+    int hood = Arrays.asList(ModBlocks.RANGE_HOODS).indexOf(block);
+    if (hood >= 0) return String.format("range_hood#%02d", hood);
     return path;
   }
 
@@ -87,6 +80,7 @@ public class ModItemGroups {
                 Registries.ITEM.stream()
                     .filter(item -> isOurs(Registries.ITEM.getId(item)))
                     .filter(item -> !(item instanceof BlockItem))
+                    .filter(item -> item != ModItems.TAB_ICON)
                     .sorted(Comparator.comparing((Item item) -> Registries.ITEM.getId(item).getPath()))
                     .forEach(entries::add);
               }

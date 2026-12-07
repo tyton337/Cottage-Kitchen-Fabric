@@ -154,16 +154,27 @@ public class CabinetBlockEntity extends BlockEntity implements ExtendedScreenHan
     return Inventory.canPlayerUse(this, player);
   }
 
+  // Clients need the inventory to render shelf items, but sending an update packet on every slot change
+  // floods the network during hopper transfers and shift-clicks. Changes are batched instead: the first
+  // change schedules a block tick, and the tick sends a single update with the final contents.
+  private boolean syncPending = false;
+
   @Override
   public void markDirty() {
     super.markDirty();
-    if (world != null && !world.isClient) {
-      world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_ALL);
+    if (world != null && !world.isClient && !syncPending) {
+      syncPending = true;
+      world.scheduleBlockTick(pos, getCachedState().getBlock(), 1);
     }
   }
 
-  // ImplementedInventory's removeStack(int) and clear() don't call markDirty(); the cabinet renders its
-  // contents client-side, so it must sync on every change.
+  public void flushSync() {
+    if (syncPending && world != null && !world.isClient) {
+      syncPending = false;
+      world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_LISTENERS);
+    }
+  }
+
   @Override
   public ItemStack removeStack(int slot) {
     ItemStack result = ImplementedInventory.super.removeStack(slot);

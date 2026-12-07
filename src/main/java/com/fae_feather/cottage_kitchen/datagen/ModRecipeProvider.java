@@ -22,9 +22,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
   @Override
   public void generate(Consumer<RecipeJsonProvider> exporter) {
-    Ingredient anyPlank = Ingredient.ofItems(Items.ACACIA_PLANKS, Items.BAMBOO_PLANKS, Items.BIRCH_PLANKS,
-        Items.CHERRY_PLANKS, Items.CRIMSON_PLANKS, Items.DARK_OAK_PLANKS, Items.JUNGLE_PLANKS, Items.MANGROVE_PLANKS,
-        Items.OAK_PLANKS, Items.SPRUCE_PLANKS, Items.WARPED_PLANKS);
     Ingredient anyCopper = Ingredient.ofItems(Items.COPPER_BLOCK, Items.CUT_COPPER, Items.EXPOSED_COPPER,
         Items.EXPOSED_CUT_COPPER, Items.OXIDIZED_COPPER, Items.OXIDIZED_CUT_COPPER, Items.WAXED_COPPER_BLOCK,
         Items.WAXED_CUT_COPPER, Items.WAXED_EXPOSED_COPPER, Items.WAXED_EXPOSED_CUT_COPPER, Items.WAXED_OXIDIZED_COPPER
@@ -687,7 +684,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID,
             getRecipeName(ModBlocks.FRIDGE_IRON) + "_from_fridge"));
 
-    // Gold-handle body changes: same as the conversions above, between gold-handle fridges.
     Item[] fridgeBodyMaterials = {Items.QUARTZ, Items.IRON_NUGGET, Items.CHARCOAL};
     for (int body = 0; body < ModBlocks.FRIDGES_BY_BODY.length; body++) {
       Block target = ModBlocks.FRIDGES_BY_BODY[body][1];
@@ -700,7 +696,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
           .criterion(hasItem(fridgeBodyMaterials[body]), conditionsFromItem(fridgeBodyMaterials[body]))
           .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(target) + "_from_fridge"));
     }
-    // Handle swap: fridge + iron ingot -> iron handle, fridge + gold ingot -> gold handle (same body).
+
     Item[] handleMaterials = {Items.IRON_INGOT, Items.GOLD_INGOT};
     for (Block[] bodyFridges : ModBlocks.FRIDGES_BY_BODY) {
       for (int handle = 0; handle < bodyFridges.length; handle++) {

@@ -26,7 +26,6 @@ public class FridgeScreenHandler extends ScreenHandler {
         inventory.player.getWorld().getBlockEntity(buf.readBlockPos()) instanceof FridgeBlockEntity be ? be : null);
   }
 
-  // blockEntity may be null on the client if it hasn't loaded yet; slots then show an empty placeholder.
   public FridgeScreenHandler(int syncId, PlayerInventory playerInventory, @Nullable FridgeBlockEntity blockEntity) {
     super(ModScreenHandlers.FRIDGE_SCREEN_HANDLER, syncId);
     this.blockEntity = blockEntity;

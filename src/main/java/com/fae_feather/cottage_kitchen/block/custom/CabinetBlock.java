@@ -66,6 +66,7 @@ public class CabinetBlock extends FacingStorageBlock {
   @Override
   public void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
     if (world.getBlockEntity(pos) instanceof CabinetBlockEntity cabinet) {
+      cabinet.flushSync();
       cabinet.tick();
     }
   }
