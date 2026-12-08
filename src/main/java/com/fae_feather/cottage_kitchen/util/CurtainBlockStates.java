@@ -74,7 +74,7 @@ public class CurtainBlockStates {
     };
   }
 
-  private static final Set<String> NO_TEXTURE_SUFFIX = Set.of("lace", "lace_black", "lace_white", "polka_dot");
+  private static final Set<String> NO_TEXTURE_SUFFIX = Set.of("lace_black", "lace_white", "polka_dot");
 
   private static Identifier curtainTexture(String pattern) {
     String name = NO_TEXTURE_SUFFIX.contains(pattern) ? "curtains_" + pattern : "curtains_" + pattern + "_texture";

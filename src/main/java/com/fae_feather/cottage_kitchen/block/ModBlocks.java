@@ -425,7 +425,7 @@ public class ModBlocks {
 
   //Curtains
   public static final String[] CURTAIN_PATTERNS = {
-      "bee", "lace", "lace_black", "lace_white", "lemon", "lime", "orange", "polka_dot", "strawberry",
+      "bee", "lace_black", "lace_white", "lemon", "lime", "orange", "polka_dot", "strawberry",
       "plaid_crimson", "plaid_cyan", "plaid_gray", "plaid_green", "plaid_light_gray", "plaid_magenta_green",
       "plaid_periwinkle", "plaid_pink", "plaid_warped", "plaid_yellow"
   };
