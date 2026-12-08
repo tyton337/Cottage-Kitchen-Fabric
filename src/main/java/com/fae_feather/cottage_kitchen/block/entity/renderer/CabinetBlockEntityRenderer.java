@@ -8,11 +8,7 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.RenderLayers;
-import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.client.render.WorldRenderer;
+import net.minecraft.client.render.*;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.render.item.ItemRenderer;
@@ -37,38 +33,24 @@ import java.util.Map;
 
 public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBlockEntity> {
   private static final float[] COL_X = {0.25f, 0.50f, 0.75f};
-  private static final float[] SHELF_Y = {7.0f / 16.0f, 2.1f / 16.0f};
+  private static final float[] SHELF_Y = {8.7f / 16.0f, 3.1f / 16.0f};
   private static final float DEPTH_Z = 0.33f;
   private static final float SCALE = 0.39f;
   private static final float HINGE_Z = 7.0f / 16.0f;
   private static final float LEFT_HINGE_X = 1.0f / 16.0f;
   private static final float RIGHT_HINGE_X = 15.0f / 16.0f;
   private static final float OPEN_DEGREES = 90.0f;
-  private static final float CORNER_CLOSED_DEGREES = 45.0f;
   private static final float CORNER_OPEN_DEGREES = -45.0f;
   private static final float CORNER_ITEM_YAW = -135.0f;
 
-  private static final double CORNER_SHIFT_X = -9.3 / 16.0;
-  private static final double CORNER_SHIFT_Z = -5.7 / 16.0;
-  private static final double CORNER_PIVOT_X = 5.7 / 16.0;
-  private static final double CORNER_PIVOT_Z = 0.8 / 16.0;
-  private static final double CORNER_HINGE_X;
-  private static final double CORNER_HINGE_Z;
+  private static final double CORNER_HINGE_X = (5.7 + 0.5 * Math.sin(Math.toRadians(45.0))) / 16.0;
+  private static final double CORNER_HINGE_Z = (0.8 + 0.5 * Math.cos(Math.toRadians(45.0))) / 16.0;
 
   private static final float[][] CORNER_SLOTS = {
       {12.0f / 16.0f, 4.0f / 16.0f},
       {8.0f / 16.0f, 8.0f / 16.0f},
       {4.0f / 16.0f, 12.0f / 16.0f}
   };
-
-  static {
-    double c = Math.cos(Math.toRadians(CORNER_CLOSED_DEGREES));
-    double s = Math.sin(Math.toRadians(CORNER_CLOSED_DEGREES));
-    double dx = (15.0 / 16.0 + CORNER_SHIFT_X) - CORNER_PIVOT_X;
-    double dz = (7.0 / 16.0 + CORNER_SHIFT_Z) - CORNER_PIVOT_Z;
-    CORNER_HINGE_X = CORNER_PIVOT_X + dx * c + dz * s;
-    CORNER_HINGE_Z = CORNER_PIVOT_Z - dx * s + dz * c;
-  }
 
   private static final Map<Block, Identifier[]> DOOR_MODELS = new HashMap<>();
 
@@ -88,16 +70,19 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     List<Identifier> ids = new ArrayList<>();
     for (Block block : Registries.BLOCK) {
       Identifier blockId = Registries.BLOCK.getId(block);
-      if (blockId.getNamespace().equals(CottageKitchen.MOD_ID) && blockId.getPath().startsWith("kitchen_cabinet_")) {
-        ids.add(doorModelId(blockId, "left"));
-        ids.add(doorModelId(blockId, "right"));
+      if (!blockId.getNamespace().equals(CottageKitchen.MOD_ID)) continue;
+      if (blockId.getPath().startsWith("kitchen_cabinet_")) {
+        ids.add(doorModelId(blockId, "_door_left"));
+        ids.add(doorModelId(blockId, "_door_right"));
+      } else if (blockId.getPath().startsWith(CORNER_PREFIX)) {
+        ids.add(doorModelId(blockId, "_door"));
       }
     }
     return ids;
   }
 
-  private static Identifier doorModelId(Identifier blockId, String side) {
-    return new Identifier(blockId.getNamespace(), "block/" + blockId.getPath() + "_door_" + side);
+  private static Identifier doorModelId(Identifier blockId, String suffix) {
+    return new Identifier(blockId.getNamespace(), "block/" + blockId.getPath() + suffix);
   }
 
   @Override
@@ -124,11 +109,10 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
                            float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers) {
     Identifier[] ids = DOOR_MODELS.computeIfAbsent(state.getBlock(), block -> {
       Identifier blockId = Registries.BLOCK.getId(block);
-      String path = blockId.getPath();
-      if (path.startsWith(CORNER_PREFIX)) {
-        blockId = new Identifier(blockId.getNamespace(), "kitchen_cabinet_" + path.substring(CORNER_PREFIX.length()));
+      if (block instanceof CabinetCornerBlock) {
+        return new Identifier[]{doorModelId(blockId, "_door")};
       }
-      return new Identifier[]{doorModelId(blockId, "left"), doorModelId(blockId, "right")};
+      return new Identifier[]{doorModelId(blockId, "_door_left"), doorModelId(blockId, "_door_right")};
     });
     BakedModelManager models = MinecraftClient.getInstance().getBakedModelManager();
 
@@ -142,7 +126,7 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     matrices.translate(-0.5, 0.0, -0.5);
 
     if (state.getBlock() instanceof CabinetCornerBlock) {
-      drawCornerDoor(models.getModel(ids[1]), progress, world, state, pos, facing, matrices, consumer);
+      drawCornerDoor(models.getModel(ids[0]), progress, world, state, pos, facing, matrices, consumer);
     } else {
       drawDoor(models.getModel(ids[0]), LEFT_HINGE_X, OPEN_DEGREES * progress, world, state, pos, facing, matrices,
           consumer);
@@ -159,10 +143,6 @@ public class CabinetBlockEntityRenderer implements BlockEntityRenderer<CabinetBl
     matrices.translate(CORNER_HINGE_X, 0.0, CORNER_HINGE_Z);
     matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(CORNER_OPEN_DEGREES * progress));
     matrices.translate(-CORNER_HINGE_X, 0.0, -CORNER_HINGE_Z);
-    matrices.translate(CORNER_PIVOT_X, 0.0, CORNER_PIVOT_Z);
-    matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(CORNER_CLOSED_DEGREES));
-    matrices.translate(-CORNER_PIVOT_X, 0.0, -CORNER_PIVOT_Z);
-    matrices.translate(CORNER_SHIFT_X, 0.0, CORNER_SHIFT_Z);
     RotatedModelRenderer.draw(world, model, state, pos, facing, matrices, consumer, OverlayTexture.DEFAULT_UV);
     matrices.pop();
   }

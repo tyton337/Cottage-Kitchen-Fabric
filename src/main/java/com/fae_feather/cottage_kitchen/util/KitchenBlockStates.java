@@ -3,16 +3,7 @@ package com.fae_feather.cottage_kitchen.util;
 import com.fae_feather.cottage_kitchen.CottageKitchen;
 import com.fae_feather.cottage_kitchen.block.custom.SinkBlock;
 import net.minecraft.block.Block;
-import net.minecraft.data.client.BlockStateModelGenerator;
-import net.minecraft.data.client.BlockStateVariant;
-import net.minecraft.data.client.BlockStateVariantMap;
-import net.minecraft.data.client.Model;
-import net.minecraft.data.client.MultipartBlockStateSupplier;
-import net.minecraft.data.client.TextureKey;
-import net.minecraft.data.client.TextureMap;
-import net.minecraft.data.client.VariantSettings;
-import net.minecraft.data.client.VariantsBlockStateSupplier;
-import net.minecraft.data.client.When;
+import net.minecraft.data.client.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
@@ -46,6 +37,8 @@ public class KitchenBlockStates {
   private static final Model CABINET_DOOR_RIGHT = template("kitchen_cabinet_door_right_template", TEX_1, TEX_2,
       TextureKey.PARTICLE);
   private static final Model CORNER_CABINET = template("kitchen_corner_cabinet_template", TEX_1, TEX_2,
+      TextureKey.PARTICLE);
+  private static final Model CORNER_CABINET_DOOR = template("kitchen_corner_cabinet_door_template", TEX_1, TEX_2,
       TextureKey.PARTICLE);
   private static final Model SINK = template("kitchen_sink_template", TEX_1, TEX_2, TextureKey.PARTICLE);
   private static final Identifier STREAM_MODEL = new Identifier(CottageKitchen.MOD_ID, "block" +
@@ -113,6 +106,7 @@ public class KitchenBlockStates {
   private static void registerCornerCabinet(BlockStateModelGenerator generator, Block block, TextureMap textures) {
     Identifier whole = CORNER_CABINET.upload(block, textures, generator.modelCollector);
     Identifier body = CORNER_CABINET_BODY.upload(block, "_body", textures, generator.modelCollector);
+    CORNER_CABINET_DOOR.upload(block, "_door", textures, generator.modelCollector);
 
     BlockStateVariantMap.DoubleProperty<Direction, Boolean> variants =
         BlockStateVariantMap.create(Properties.HORIZONTAL_FACING, Properties.OPEN);

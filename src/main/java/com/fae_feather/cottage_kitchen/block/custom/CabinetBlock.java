@@ -20,10 +20,10 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class CabinetBlock extends FacingStorageBlock {
-  private static final VoxelShape NORTH_SHAPE = Block.createCuboidShape(0.0, 0.0, 7.0, 16.0, 15.0, 16.0);
-  private static final VoxelShape SOUTH_SHAPE = Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 15.0, 9.0);
-  private static final VoxelShape WEST_SHAPE = Block.createCuboidShape(7.0, 0.0, 0.0, 16.0, 15.0, 16.0);
-  private static final VoxelShape EAST_SHAPE = Block.createCuboidShape(0.0, 0.0, 0.0, 9.0, 15.0, 16.0);
+  private static final VoxelShape NORTH_SHAPE = Block.createCuboidShape(0.0, 1.0, 7.0, 16.0, 16.0, 16.0);
+  private static final VoxelShape SOUTH_SHAPE = Block.createCuboidShape(0.0, 1.0, 0.0, 16.0, 16.0, 9.0);
+  private static final VoxelShape WEST_SHAPE = Block.createCuboidShape(7.0, 1.0, 0.0, 16.0, 16.0, 16.0);
+  private static final VoxelShape EAST_SHAPE = Block.createCuboidShape(0.0, 1.0, 0.0, 9.0, 16.0, 16.0);
 
   public CabinetBlock(Settings settings) {
     super(settings);

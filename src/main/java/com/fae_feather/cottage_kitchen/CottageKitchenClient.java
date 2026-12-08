@@ -50,6 +50,7 @@ public class CottageKitchenClient implements ClientModInitializer {
     BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.KITCHEN_STOVES);
     BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.FRIDGES);
     BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.RANGE_HOODS);
+    BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getCutout(), ModBlocks.CURTAINS);
     BlockEntityRendererFactories.register(ModBlockEntities.FRIDGE_BLOCK_ENTITY, FridgeBlockEntityRenderer::new);
     FridgeBlockEntityRenderer.registerDoorModels();
     BlockEntityRendererFactories.register(ModBlockEntities.COUNTER_BLOCK_ENTITY, CounterBlockEntityRenderer::new);

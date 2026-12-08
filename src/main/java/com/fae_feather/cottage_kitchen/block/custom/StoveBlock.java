@@ -28,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 public class StoveBlock extends BlockWithEntity implements BlockEntityProvider {
   public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
   public static final BooleanProperty LIT = Properties.LIT;
+
   public StoveBlock(Settings settings) {
     super(settings);
     setDefaultState(this.stateManager.getDefaultState()

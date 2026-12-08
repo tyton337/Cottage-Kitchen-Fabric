@@ -383,9 +383,12 @@ public class ModBlocks {
           .luminance(state -> state.get(StoveBlock.LIT) ? 13 : 0).nonOpaque()));
 
   public static final Block[][] KITCHEN_STOVES_BY_BODY = {
-      {KITCHEN_STOVE_IRON, KITCHEN_STOVE_IRON_AMETHYST, KITCHEN_STOVE_IRON_DIAMOND, KITCHEN_STOVE_IRON_EMERALD, KITCHEN_STOVE_IRON_LAPIS, KITCHEN_STOVE_IRON_REDSTONE},
-      {KITCHEN_STOVE_CHARCOAL, KITCHEN_STOVE_CHARCOAL_AMETHYST, KITCHEN_STOVE_CHARCOAL_DIAMOND, KITCHEN_STOVE_CHARCOAL_EMERALD, KITCHEN_STOVE_CHARCOAL_LAPIS, KITCHEN_STOVE_CHARCOAL_REDSTONE},
-      {KITCHEN_STOVE_QUARTZ, KITCHEN_STOVE_QUARTZ_AMETHYST, KITCHEN_STOVE_QUARTZ_DIAMOND, KITCHEN_STOVE_QUARTZ_EMERALD, KITCHEN_STOVE_QUARTZ_LAPIS, KITCHEN_STOVE_QUARTZ_REDSTONE}};
+      {KITCHEN_STOVE_IRON, KITCHEN_STOVE_IRON_AMETHYST, KITCHEN_STOVE_IRON_DIAMOND, KITCHEN_STOVE_IRON_EMERALD,
+          KITCHEN_STOVE_IRON_LAPIS, KITCHEN_STOVE_IRON_REDSTONE},
+      {KITCHEN_STOVE_CHARCOAL, KITCHEN_STOVE_CHARCOAL_AMETHYST, KITCHEN_STOVE_CHARCOAL_DIAMOND,
+          KITCHEN_STOVE_CHARCOAL_EMERALD, KITCHEN_STOVE_CHARCOAL_LAPIS, KITCHEN_STOVE_CHARCOAL_REDSTONE},
+      {KITCHEN_STOVE_QUARTZ, KITCHEN_STOVE_QUARTZ_AMETHYST, KITCHEN_STOVE_QUARTZ_DIAMOND,
+          KITCHEN_STOVE_QUARTZ_EMERALD, KITCHEN_STOVE_QUARTZ_LAPIS, KITCHEN_STOVE_QUARTZ_REDSTONE}};
   public static final Block[] KITCHEN_STOVES = java.util.Arrays.stream(KITCHEN_STOVES_BY_BODY)
       .flatMap(java.util.Arrays::stream).toArray(Block[]::new);
 
@@ -419,6 +422,18 @@ public class ModBlocks {
       new RangeHoodBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.METAL)));
 
   public static final Block[] RANGE_HOODS = {RANGE_HOOD_QUARTZ, RANGE_HOOD_IRON, RANGE_HOOD_CHARCOAL};
+
+  //Curtains
+  public static final String[] CURTAIN_PATTERNS = {
+      "bee", "lace", "lace_black", "lace_white", "lemon", "lime", "orange", "polka_dot", "strawberry",
+      "plaid_crimson", "plaid_cyan", "plaid_gray", "plaid_green", "plaid_light_gray", "plaid_magenta_green",
+      "plaid_periwinkle", "plaid_pink", "plaid_warped", "plaid_yellow"
+  };
+  public static final String[] CURTAIN_RODS = {"gold", "iron", "charcoal"};
+  public static final Block[] CURTAINS = java.util.Arrays.stream(CURTAIN_PATTERNS)
+      .flatMap(pattern -> java.util.Arrays.stream(CURTAIN_RODS).map(rod -> "curtains_" + pattern + "_" + rod))
+      .map(name -> registerBlock(name, new CurtainBlock(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL).nonOpaque())))
+      .toArray(Block[]::new);
 
   private static Block registerBlock(String name, Block block) {
     registerBlockItem(name, block);

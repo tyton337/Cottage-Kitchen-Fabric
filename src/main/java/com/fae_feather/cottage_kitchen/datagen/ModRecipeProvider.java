@@ -5,7 +5,9 @@ import com.fae_feather.cottage_kitchen.block.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.block.Block;
-import net.minecraft.data.server.recipe.*;
+import net.minecraft.data.server.recipe.RecipeJsonProvider;
+import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
+import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.Ingredient;
@@ -607,7 +609,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         .criterion(hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
         .criterion(hasItem(Items.SMOKER), conditionsFromItem(Items.SMOKER))
         .offerTo(exporter, new Identifier(CottageKitchen.MOD_ID, getRecipeName(ModBlocks.KITCHEN_STOVE_QUARTZ)));
-    Item[] trimMaterials = {Items.GOLD_INGOT, Items.AMETHYST_SHARD, Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.REDSTONE};
+    Item[] trimMaterials = {Items.GOLD_INGOT, Items.AMETHYST_SHARD, Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI,
+        Items.REDSTONE};
     for (Block[] bodyStoves : ModBlocks.KITCHEN_STOVES_BY_BODY) {
       for (int i = 0; i < bodyStoves.length; i++) {
         Block target = bodyStoves[i];

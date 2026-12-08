@@ -6,7 +6,6 @@ import com.fae_feather.cottage_kitchen.item.ModItemGroups;
 import com.fae_feather.cottage_kitchen.item.ModItems;
 import com.fae_feather.cottage_kitchen.screen.ModScreenHandlers;
 import net.fabricmc.api.ModInitializer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

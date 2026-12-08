@@ -4,14 +4,7 @@ import com.fae_feather.cottage_kitchen.CottageKitchen;
 import com.fae_feather.cottage_kitchen.block.custom.FridgeBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.enums.DoubleBlockHalf;
-import net.minecraft.data.client.BlockStateModelGenerator;
-import net.minecraft.data.client.BlockStateVariant;
-import net.minecraft.data.client.BlockStateVariantMap;
-import net.minecraft.data.client.Model;
-import net.minecraft.data.client.TextureKey;
-import net.minecraft.data.client.TextureMap;
-import net.minecraft.data.client.VariantSettings;
-import net.minecraft.data.client.VariantsBlockStateSupplier;
+import net.minecraft.data.client.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
@@ -51,7 +44,8 @@ public class FridgeBlockStates {
       for (String handle : HANDLES) {
         Block block = block(blockName(body, handle));
         Identifier handleTexture = texture("fridge_handle_texture_" + handle);
-        Identifier backTexture = texture(handle.equals("gold") ? "fridge_texture_iron_back" : "fridge_texture_quartz_back");
+        Identifier backTexture = texture(handle.equals("gold") ? "fridge_texture_iron_back" :
+            "fridge_texture_quartz_back");
 
         TextureMap bodyTextures = new TextureMap()
             .put(BODY, bodyTexture)

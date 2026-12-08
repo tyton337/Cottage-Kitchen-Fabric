@@ -4,11 +4,7 @@ import com.fae_feather.cottage_kitchen.CottageKitchen;
 import com.fae_feather.cottage_kitchen.block.ModBlocks;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.block.Block;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemConvertible;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
+import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
@@ -31,6 +27,7 @@ public class ModItemGroups {
       {"kitchen_stove"},
       {"fridge"},
       {"range_hood"},
+      {"curtains_"},
       {"wallpaper"},
       {"tile_", "large_tile_"}
   };
@@ -52,6 +49,8 @@ public class ModItemGroups {
     if (fridge >= 0) return String.format("fridge#%02d", fridge);
     int hood = Arrays.asList(ModBlocks.RANGE_HOODS).indexOf(block);
     if (hood >= 0) return String.format("range_hood#%02d", hood);
+    int curtain = Arrays.asList(ModBlocks.CURTAINS).indexOf(block);
+    if (curtain >= 0) return String.format("curtains#%02d", curtain);
     return path;
   }
 
