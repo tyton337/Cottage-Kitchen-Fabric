@@ -1,6 +1,7 @@
 package com.fae_feather.cottage_kitchen.datagen;
 
 import com.fae_feather.cottage_kitchen.CottageKitchen;
+import com.fae_feather.cottage_kitchen.block.ModBlocks;
 import com.fae_feather.cottage_kitchen.item.ModItems;
 import com.fae_feather.cottage_kitchen.util.*;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -26,6 +27,9 @@ public class ModModelProvider extends FabricModelProvider {
       }
     }
 
+    ModBlocks.TILE_SLABS.forEach((tile, slab) ->
+        blockStateModelGenerator.registerCubeAllModelTexturePool(tile).slab(slab));
+
     KitchenBlockStates.register(blockStateModelGenerator);
     StoveBlockStates.register(blockStateModelGenerator);
     FridgeBlockStates.register(blockStateModelGenerator);
@@ -34,9 +38,7 @@ public class ModModelProvider extends FabricModelProvider {
   }
 
   private static boolean isSimpleCube(String path) {
-    return path.contains("wallpaper")
-        || path.startsWith("large_tile_")
-        || path.startsWith("tile_");
+    return path.contains("wallpaper");
   }
 
   @Override

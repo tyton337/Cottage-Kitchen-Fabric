@@ -6,12 +6,19 @@ import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.block.SlabBlock;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.util.Identifier;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 public class ModBlocks {
   //Kitchen Cabinets
@@ -125,206 +132,56 @@ public class ModBlocks {
       new SinkBlock(FabricBlockSettings.create().nonOpaque().strength(2f).requiresTool().sounds(BlockSoundGroup.WOOD)));
 
   //Wallpaper
-  public static final Block FLORAL_WALLPAPER_BLACK = registerBlock("floral_wallpaper_black",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_BLUE = registerBlock("floral_wallpaper_blue",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_GRAY = registerBlock("floral_wallpaper_gray",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_GREEN = registerBlock("floral_wallpaper_green",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_PURPLE = registerBlock("floral_wallpaper_purple",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_MAGENTA = registerBlock("floral_wallpaper_magenta",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_RED = registerBlock("floral_wallpaper_red",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FLORAL_WALLPAPER_WHITE = registerBlock("floral_wallpaper_white",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FRUITY_WALLPAPER_LEMON = registerBlock("fruity_wallpaper_lemon",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FRUITY_WALLPAPER_LIME = registerBlock("fruity_wallpaper_lime",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FRUITY_WALLPAPER_ORANGE = registerBlock("fruity_wallpaper_orange",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
-  public static final Block FRUITY_WALLPAPER_STRAWBERRY = registerBlock("fruity_wallpaper_strawberry",
-      new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
+  public static final String[] FLORAL_WALLPAPER_COLOURS = {
+      "black", "blue", "gray", "green", "purple", "magenta", "red", "white"};
+
+  public static final String[] FRUITY_WALLPAPER_FRUITS = {"lemon", "lime", "orange", "strawberry"};
+
+  public static final Block[] FLORAL_WALLPAPERS = registerWallpapers("floral_wallpaper_", FLORAL_WALLPAPER_COLOURS);
+  public static final Block[] FRUITY_WALLPAPERS = registerWallpapers("fruity_wallpaper_", FRUITY_WALLPAPER_FRUITS);
   public static final Block MUSHROOM_WALLPAPER = registerBlock("mushroom_wallpaper",
       new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
 
-  //Large Tiles
-  public static final Block LARGE_TILE_AMETHYST = registerBlock("large_tile_amethyst",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_BLACK = registerBlock("large_tile_black",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_BLUE = registerBlock("large_tile_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_BROWN = registerBlock("large_tile_brown",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_CRIMSON = registerBlock("large_tile_crimson",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_CYAN = registerBlock("large_tile_cyan",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_DIAMOND = registerBlock("large_tile_diamond",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_EMERALD = registerBlock("large_tile_emerald",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_GOLD = registerBlock("large_tile_gold",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_GRAY = registerBlock("large_tile_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_GREEN = registerBlock("large_tile_green",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_LIGHT_BLUE = registerBlock("large_tile_light_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_LIGHT_GRAY = registerBlock("large_tile_light_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_LIME = registerBlock("large_tile_lime",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_MAGENTA = registerBlock("large_tile_magenta",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_NETHER_BRICK = registerBlock("large_tile_nether_brick",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_NETHER_BRICK_RED = registerBlock("large_tile_nether_brick_red",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_ORANGE = registerBlock("large_tile_orange",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_PINK = registerBlock("large_tile_pink",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_PURPLE = registerBlock("large_tile_purple",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_RED = registerBlock("large_tile_red",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_WARPED = registerBlock("large_tile_warped",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_WHITE = registerBlock("large_tile_white",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block LARGE_TILE_YELLOW = registerBlock("large_tile_yellow",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
+  private static Block[] registerWallpapers(String prefix, String[] names) {
+    Block[] wallpapers = new Block[names.length];
+    for (int i = 0; i < names.length; i++) {
+      wallpapers[i] = registerBlock(prefix + names[i], new Block(FabricBlockSettings.copyOf(Blocks.WHITE_WOOL)));
+    }
+    return wallpapers;
+  }
 
-  //Small Tiles
-  public static final Block TILE_AMETHYST = registerBlock("tile_amethyst",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_AMETHYST_DIAMOND = registerBlock("tile_amethyst_diamond",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_AMETHYST_GOLD = registerBlock("tile_amethyst_gold",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLACK = registerBlock("tile_black",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLACK_BROWN = registerBlock("tile_black_brown",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLACK_GRAY = registerBlock("tile_black_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLACK_RED = registerBlock("tile_black_red",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLACK_WHITE = registerBlock("tile_black_white",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLUE = registerBlock("tile_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BLUE_LIGHT_BLUE = registerBlock("tile_blue_light_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_BROWN = registerBlock("tile_brown",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_CRIMSON_NETHER_BRICK = registerBlock("tile_crimson_nether_brick",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_CYAN = registerBlock("tile_cyan",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_CYAN_ORANGE = registerBlock("tile_cyan_orange",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_DIAMOND = registerBlock("tile_diamond",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_EMERALD = registerBlock("tile_emerald",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_EMERALD_AMETHYST = registerBlock("tile_emerald_amethyst",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_EMERALD_DIAMOND = registerBlock("tile_emerald_diamond",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_GOLD = registerBlock("tile_gold",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_GOLD_DIAMOND = registerBlock("tile_gold_diamond",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_GOLD_EMERALD = registerBlock("tile_gold_emerald",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_GRAY = registerBlock("tile_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_GREEN = registerBlock("tile_green",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_GREEN_LIME = registerBlock("tile_green_lime",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_LIGHT_BLUE = registerBlock("tile_light_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_LIGHT_GRAY = registerBlock("tile_light_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_LIME = registerBlock("tile_lime",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_LIME_PINK = registerBlock("tile_lime_pink",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_MAGENTA = registerBlock("tile_magenta",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_NETHER_BRICK = registerBlock("tile_nether_brick",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_ORANGE = registerBlock("tile_orange",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_ORANGE_BROWN = registerBlock("tile_orange_brown",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PINK = registerBlock("tile_pink",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PINK_MAGENTA = registerBlock("tile_pink_magenta",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PURPLE = registerBlock("tile_purple",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PURPLE_AMETHYST = registerBlock("tile_purple_amethyst",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PURPLE_MAGENTA = registerBlock("tile_purple_magenta",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PURPLE_ORANGE = registerBlock("tile_purple_orange",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_PURPLE_PINK = registerBlock("tile_purple_pink",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_RED = registerBlock("tile_red",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_RED_BLUE = registerBlock("tile_red_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_RED_BROWN = registerBlock("tile_red_brown",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_RED_GREEN = registerBlock("tile_red_green",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WARPED_NETHER_BRICK_RED = registerBlock("tile_warped_nether_brick_red",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE = registerBlock("tile_white",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_BLUE = registerBlock("tile_white_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_BROWN = registerBlock("tile_white_brown",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_CYAN = registerBlock("tile_white_cyan",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_GRAY = registerBlock("tile_white_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_GREEN = registerBlock("tile_white_green",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_LIGHT_BLUE = registerBlock("tile_white_light_blue",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_LIGHT_GRAY = registerBlock("tile_white_light_gray",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_LIME = registerBlock("tile_white_lime",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_MAGENTA = registerBlock("tile_white_magenta",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_ORANGE = registerBlock("tile_white_orange",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_PINK = registerBlock("tile_white_pink",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_PURPLE = registerBlock("tile_white_purple",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_RED = registerBlock("tile_white_red",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_WHITE_YELLOW = registerBlock("tile_white_yellow",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_YELLOW = registerBlock("tile_yellow",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
-  public static final Block TILE_YELLOW_ORANGE = registerBlock("tile_yellow_orange",
-      new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
+  //Tiles
+  public static final String[] LARGE_TILES = {
+      "amethyst", "black", "blue", "brown", "crimson", "cyan", "diamond", "emerald", "gold", "gray", "green",
+      "light_blue", "light_gray", "lime", "magenta", "nether_brick", "nether_brick_red", "orange", "pink", "purple",
+      "red", "warped", "white", "yellow"};
+
+  public static final String[] SMALL_TILES = {
+      "amethyst", "amethyst_diamond", "amethyst_gold", "black", "black_brown", "black_gray", "black_red",
+      "black_white", "blue", "blue_light_blue", "brown", "crimson_nether_brick", "cyan", "cyan_orange", "diamond",
+      "emerald", "emerald_amethyst", "emerald_diamond", "gold", "gold_diamond", "gold_emerald", "gray", "green",
+      "green_lime", "light_blue", "light_gray", "lime", "lime_pink", "magenta", "nether_brick", "orange",
+      "orange_brown", "pink", "pink_magenta", "purple", "purple_amethyst", "purple_magenta", "purple_orange",
+      "purple_pink", "red", "red_blue", "red_brown", "red_green", "warped_nether_brick_red", "white", "white_blue",
+      "white_brown", "white_cyan", "white_gray", "white_green", "white_light_blue", "white_light_gray",
+      "white_lime", "white_magenta", "white_orange", "white_pink", "white_purple", "white_red", "white_yellow",
+      "yellow", "yellow_orange"};
+
+  public static final Map<Block, Block> TILE_SLABS = registerTiles();
+
+  private static Map<Block, Block> registerTiles() {
+    List<String> names = new ArrayList<>();
+    for (String name : LARGE_TILES) names.add("large_tile_" + name);
+    for (String name : SMALL_TILES) names.add("tile_" + name);
+
+    Map<Block, Block> slabs = new LinkedHashMap<>();
+    for (String name : names) {
+      Block tile = registerBlock(name,
+          new Block(FabricBlockSettings.create().requiresTool().strength(2f).sounds(BlockSoundGroup.DEEPSLATE)));
+      slabs.put(tile, registerBlock(name + "_slab", new SlabBlock(FabricBlockSettings.copyOf(tile))));
+    }
+    return Collections.unmodifiableMap(slabs);
+  }
 
   //Stoves
   public static final Block KITCHEN_STOVE_IRON = registerBlock("kitchen_stove_iron",

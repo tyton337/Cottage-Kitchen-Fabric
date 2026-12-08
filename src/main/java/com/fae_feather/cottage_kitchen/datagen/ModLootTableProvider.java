@@ -5,6 +5,7 @@ import com.fae_feather.cottage_kitchen.block.custom.FridgeBlock;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.block.Block;
+import net.minecraft.block.SlabBlock;
 import net.minecraft.block.enums.DoubleBlockHalf;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
@@ -27,6 +28,8 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         .forEach(block -> {
           if (block instanceof FridgeBlock) {
             addDrop(block, fridgeDrops(block));
+          } else if (block instanceof SlabBlock) {
+            addDrop(block, slabDrops(block));
           } else {
             addDrop(block);
           }

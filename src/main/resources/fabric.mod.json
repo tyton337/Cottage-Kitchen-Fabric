@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "cottage_kitchen",
   "version": "${version}",
-  "name": "Cottage Kitchen",
-  "description": "This mod adds storage, utility, and decorations to help you create a cozy kitchen",
+  "name": "Fae & Feather's Cottage Kitchens",
+  "description": "Cottage Kitchens adds various storage, utility, and decorative blocks to give you the coziest kitchen you can imagine.",
   "authors": [
     "Tyton337",
     "KJShroomish"
