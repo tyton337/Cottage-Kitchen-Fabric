@@ -47,7 +47,7 @@ Tiles come in a plethora of variations, including full blocks and slabs.
 
 ### Wallpapers
 Wallpapers come in 13 variations, some of which match the curtain patterns.
-![Wallpaper](src/main/resources/assets/cottage_kitchen/gallery/wallpapers)
+![Wallpaper](src/main/resources/assets/cottage_kitchen/gallery/wallpapers.png)
 
 ## Language
 Cottage Kitchens is available in the following languages: de_de, en_us, es_es, es_mx, fr_fr, it_it, ja_jp, ko_kr, pl_pl, pt_br, ru_ru, zh_cn, zh_tw
